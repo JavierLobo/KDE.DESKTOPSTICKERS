@@ -429,6 +429,14 @@ Window {
                             padding: 10
                             font.family: mainWindow.stickerFontFamily
                             font.pixelSize: mainWindow.stickerFontSize
+                            // A literal tab (pasted text) is as wide as the four
+                            // spaces Tab inserts, not Qt's 80px default.
+                            tabStopDistance: editFontMetrics.advanceWidth("    ")
+
+                            FontMetrics {
+                                id: editFontMetrics
+                                font: editArea.font
+                            }
 
                             // Tab/Shift+Tab indent/outdent by 4 spaces instead of
                             // inserting a literal "\t" -- 4 spaces is what the
