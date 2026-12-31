@@ -294,7 +294,7 @@ Window {
 
                                 Rectangle {
                                     anchors.fill: parent
-                                    color: dragHandler.active ? pal.alternateBase : "transparent"
+                                    color: gripArea.pressed ? pal.alternateBase : "transparent"
                                 }
 
                                 RowLayout {
@@ -309,22 +309,19 @@ Window {
                                         opacity: 0.5
                                         Accessible.name: I18n.tf("Settings.appearance.dragHandle", [fontRowScope.family])
 
-                                        // Dragging this grip reorders; it must
-                                        // not scroll the window instead.
-                                        HoverHandler { id: gripHover }
-                                        Binding {
-                                            target: scrollArea
-                                            property: "interactive"
-                                            value: false
-                                            when: gripHover.hovered || dragHandler.active
-                                        }
-
-                                        DragHandler {
-                                            id: dragHandler
-                                            target: null
-                                            onTranslationChanged: {
-                                                if (!active) return
-                                                var newY = fontRowScope.y + translation.y
+                                        // A MouseArea with preventStealing, so the
+                                        // window's Flickable cannot turn a reorder
+                                        // drag into a scroll.
+                                        MouseArea {
+                                            id: gripArea
+                                            anchors.fill: parent
+                                            preventStealing: true
+                                            cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+                                            property real startY: 0
+                                            onPressed: (mouse) => startY = mouse.y
+                                            onPositionChanged: (mouse) => {
+                                                if (!pressed) return
+                                                var newY = fontRowScope.y + mouse.y - startY
                                                 var targetIndex = Math.round(newY / fontRowScope.height)
                                                 targetIndex = Math.max(0, Math.min(fontListView.count - 1, targetIndex))
                                                 if (targetIndex !== fontRowScope.index) {

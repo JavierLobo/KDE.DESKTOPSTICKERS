@@ -8,6 +8,9 @@ Item {
     property Window target: null
     readonly property int edge: 5
     readonly property int corner: 12
+    // Smaller at the top, where the header's buttons (the close one above all)
+    // sit 5px in from the edge.
+    readonly property int topCorner: 5
 
     component Handle: MouseArea {
         property int edges: 0
@@ -24,9 +27,9 @@ Item {
              anchors { right: parent.right; top: parent.top; bottom: parent.bottom } }
 
     // Declared after the edges so they win where the two overlap.
-    Handle { edges: Qt.TopEdge | Qt.LeftEdge; cursorShape: Qt.SizeFDiagCursor; width: root.corner; height: root.corner
+    Handle { edges: Qt.TopEdge | Qt.LeftEdge; cursorShape: Qt.SizeFDiagCursor; width: root.topCorner; height: root.topCorner
              anchors { top: parent.top; left: parent.left } }
-    Handle { edges: Qt.TopEdge | Qt.RightEdge; cursorShape: Qt.SizeBDiagCursor; width: root.corner; height: root.corner
+    Handle { edges: Qt.TopEdge | Qt.RightEdge; cursorShape: Qt.SizeBDiagCursor; width: root.topCorner; height: root.topCorner
              anchors { top: parent.top; right: parent.right } }
     Handle { edges: Qt.BottomEdge | Qt.LeftEdge; cursorShape: Qt.SizeBDiagCursor; width: root.corner; height: root.corner
              anchors { bottom: parent.bottom; left: parent.left } }

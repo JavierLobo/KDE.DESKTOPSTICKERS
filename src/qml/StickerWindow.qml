@@ -358,16 +358,15 @@ Window {
                     visible: !mainWindow.editing
                     clip: true
 
-                    // Clicking below the rendered text edits too (an empty or
-                    // short note has little or no text to click on). Only
-                    // below: clicks on the content belong to its own handlers
-                    // (links). It has to live on the ScrollView's Flickable: a
-                    // handler on an ancestor of the ScrollView never gets the
-                    // press.
+                    // A click anywhere without its own job edits: empty space
+                    // below a short note, bullets, gaps between blocks. It has
+                    // to live on the ScrollView's Flickable: a handler on an
+                    // ancestor of the ScrollView never gets the press.
                     TapHandler {
                         parent: previewScroll.contentItem
                         onTapped: (eventPoint) => {
-                            if (eventPoint.position.y + previewScroll.contentItem.contentY > preview.height) {
+                            var point = previewScroll.contentItem.mapToItem(preview, eventPoint.position.x, eventPoint.position.y)
+                            if (!mainWindow.hasOwnClick(preview, point.x, point.y)) {
                                 mainWindow.editing = true
                             }
                         }
@@ -479,6 +478,22 @@ Window {
                 }
             }
         }
+    }
+
+    // Whether the preview has something at (x, y) of `item` that acts on a
+    // click by itself: a link, or a MouseArea (footnote backref, <details>).
+    function hasOwnClick(item, x, y) {
+        var child = item.childAt(x, y)
+        while (child) {
+            var p = item.mapToItem(child, x, y)
+            if (child.linkAt !== undefined && child.linkAt(p.x, p.y) !== "") return true
+            if (child.containsMouse !== undefined && child.pressedButtons !== undefined) return true
+            x = p.x
+            y = p.y
+            item = child
+            child = item.childAt(x, y)
+        }
+        return false
     }
 
     // Indents (or, with outdent, un-indents) every line touched by the
