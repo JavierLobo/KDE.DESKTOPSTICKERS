@@ -45,7 +45,7 @@ Item {
     // simpler, and the two Button components below use the same fixed
     // implicitWidth this estimate assumes.
     readonly property int buttonW: 28
-    readonly property int sepW: 1
+    readonly property int sepW: 7
     readonly property int itemSpacing: 2
     readonly property int overflowW: 26
     readonly property int rowMargins: 8 // left+right anchors margins below
@@ -332,41 +332,38 @@ Item {
     // plus the overflow menu, are built from this single list instead of
     // three separately hand-written button sets that could drift out of
     // sync with each other.
-    // Order IS priority: the progressive collapse above hides from the end
-    // of this list first, so the most-wanted actions (matching what the
-    // roadmap names as the always-visible set: Negrita, Cursiva, Enlace,
-    // Código en línea, Cita) come first and survive longest; everything
-    // else follows in decreasing importance.
+    // Six groups: styles, editing, headings, lists, text, insert. Order is also
+    // priority: the progressive collapse above hides from the end of this list
+    // first, so the styles survive longest.
     readonly property var actions: [
         { id: "bold", label: "B", bold: true, tip: I18n.t("MarkdownToolbar.bold") + " (Ctrl+B)", run: function() { toggleInline("bold") } },
         { id: "italic", label: "I", italic: true, tip: I18n.t("MarkdownToolbar.italic") + " (Ctrl+I)", run: function() { toggleInline("italic") } },
         { id: "underline", label: "U", underline: true, tip: I18n.t("MarkdownToolbar.underline") + " (Ctrl+U)", run: function() { toggleInline("underline") } },
         { id: "strike", label: "S", strike: true, tip: I18n.t("MarkdownToolbar.strike") + " (Ctrl+Shift+X)", run: function() { toggleInline("strike") } },
         { id: "sep1", separator: true },
-        { id: "link", label: "🔗", tip: I18n.t("MarkdownToolbar.link") + " (Ctrl+K)", run: function() { insertLink() } },
-        { id: "code", label: "</>", tip: I18n.t("MarkdownToolbar.code") + " (Ctrl+Shift+C)", run: function() { toggleInline("code") } },
-        { id: "quote", label: "❝", tip: I18n.t("MarkdownToolbar.quote") + " (Ctrl+Shift+.)", run: function() { toggleLinePrefix("> ") } },
-        { id: "sep2", separator: true },
         { id: "undo", label: "↶", tip: I18n.t("MarkdownToolbar.undo") + " (Ctrl+Z)", run: function() { undoEdit() } },
         { id: "redo", label: "↷", tip: I18n.t("MarkdownToolbar.redo") + " (Ctrl+Shift+Z)", run: function() { redoEdit() } },
         { id: "clear", label: "Tx", tip: I18n.t("MarkdownToolbar.clearFormat"), run: function() { clearFormat() } },
-        { id: "sep3", separator: true },
+        { id: "sep2", separator: true },
         { id: "h1", label: "H1", tip: I18n.t("MarkdownToolbar.h1") + " (Ctrl+Alt+1)", run: function() { toggleHeading(1) } },
         { id: "h2", label: "H2", tip: I18n.t("MarkdownToolbar.h2") + " (Ctrl+Alt+2)", run: function() { toggleHeading(2) } },
         { id: "h3", label: "H3", tip: I18n.t("MarkdownToolbar.h3") + " (Ctrl+Alt+3)", run: function() { toggleHeading(3) } },
-        { id: "sep4", separator: true },
+        { id: "sep3", separator: true },
         { id: "bullets", label: "•", tip: I18n.t("MarkdownToolbar.bullets") + " (Ctrl+Shift+8)", run: function() { toggleLinePrefix("- ") } },
         { id: "numbered", label: "1.", tip: I18n.t("MarkdownToolbar.numbered") + " (Ctrl+Shift+7)", run: function() { toggleNumberedList() } },
         { id: "tasks", label: "☑", tip: I18n.t("MarkdownToolbar.tasks") + " (Ctrl+Shift+9)", run: function() { toggleLinePrefix("- [ ] ") } },
         { id: "outdent", label: "⇤", tip: I18n.t("MarkdownToolbar.outdent") + " (Shift+Tab)", run: function() { indentRequested(true) } },
         { id: "indent", label: "⇥", tip: I18n.t("MarkdownToolbar.indent") + " (Tab)", run: function() { indentRequested(false) } },
+        { id: "sep4", separator: true },
+        { id: "link", label: "🔗", tip: I18n.t("MarkdownToolbar.link") + " (Ctrl+K)", run: function() { insertLink() } },
+        { id: "code", label: "</>", tip: I18n.t("MarkdownToolbar.code") + " (Ctrl+Shift+C)", run: function() { toggleInline("code") } },
+        { id: "quote", label: "❝", tip: I18n.t("MarkdownToolbar.quote") + " (Ctrl+Shift+.)", run: function() { toggleLinePrefix("> ") } },
         { id: "sep5", separator: true },
         { id: "image", label: "🖼", tip: I18n.t("MarkdownToolbar.image"), run: function() { insertImage() } },
         { id: "table", label: "⊞", tip: I18n.t("MarkdownToolbar.table"), run: function() { tablePopup.open() } },
         { id: "callout", label: "❗", tip: I18n.t("MarkdownToolbar.callout"), run: function() { calloutMenu.popup() } },
         { id: "footnote", label: "¹", tip: I18n.t("MarkdownToolbar.footnote"), run: function() { insertFootnote() } },
         { id: "date", label: "📅", tip: I18n.t("MarkdownToolbar.date"), run: function() { insertDate() } },
-        { id: "sep6", separator: true },
         { id: "codeblock", label: "{ }", tip: I18n.t("MarkdownToolbar.codeblock") + " (Ctrl+Shift+K)", run: function() { toggleCodeBlock() } },
         { id: "hr", label: "―", tip: I18n.t("MarkdownToolbar.hr") + " (Ctrl+Shift+H)", run: function() { insertHorizontalRule() } }
     ]
@@ -416,11 +413,15 @@ Item {
 
     Component {
         id: sepComp
-        Rectangle {
-            width: 1
-            height: 20
+        // A Text, not a 1px Rectangle: it has an implicit width, so the layout
+        // gives it a place of its own.
+        Text {
+            width: root.sepW
+            horizontalAlignment: Text.AlignHCenter
             Layout.alignment: Qt.AlignVCenter
-            color: pal.mid
+            text: "|"
+            color: pal.windowText
+            opacity: 0.55
         }
     }
 
