@@ -61,13 +61,16 @@ place. It's temporary: if you restart the app, they appear again.
 ## Editing
 
 Click inside a sticker to edit it in Markdown — the formatting toolbar
-(bold, headings, lists, tables, links...) appears above the text area.
+(bold, undo, headings, lists, links, tables, callouts, footnotes...)
+appears above the text area.
 Click outside to return to the rendered preview.
 
 - **Select and copy in the preview:** drag over the text to select it and
   press Ctrl+C. A plain click (without dragging) enters edit mode.
 - **Context menu:** while editing, right-click opens Undo, Redo, Cut,
   Copy, Paste, and Select all, without leaving edit mode.
+- **Removing a style:** press its button again, or use **Tx** to clear all
+  formatting from the selection.
 - **Sub-lists:** Tab indents the line (or the selected lines) by 4 spaces
   and Shift+Tab undoes it. In the preview, sub-bullets show a dash (`-`)
   and nested numbered lists read `1.1`, `1.2.1`...
@@ -79,7 +82,7 @@ Click outside to return to the rendered preview.
 - 📍/📌 button in the header: toggles whether the sticker is visible on
   all virtual desktops (📌) or only on its own (📍). New stickers start
   unpinned by default (configurable in Settings).
-- Drag from the bottom-right corner to resize.
+- Drag any edge or corner to resize.
 
 ## Settings panel
 
@@ -88,8 +91,9 @@ four sections:
 
 - **Appearance**: default color for new stickers (random, system accent,
   or fixed), font preference list, and font size
-- **Behavior**: default Markdown toolbar visibility, delete confirmation,
-  tray left-click action
+- **Behavior**: default Markdown toolbar visibility, whether stickers show
+  in the task bar, delete confirmation, and tray left-click action (Panel,
+  new sticker or show/hide)
 - **System**: autostart on/off, data path (with an "open folder"
   button), export/import backup
 - **Languages**: UI language selector
