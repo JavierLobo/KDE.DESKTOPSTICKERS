@@ -49,6 +49,9 @@ Item {
             }
         }
         refreshNoteList()
+        // Also when "perSticker": it undoes a script left loaded by a previous
+        // run that hid them.
+        KWin.KWinBridge.setSkipTaskbar(Settings.get().behavior.taskbarMode === "hidden")
         // See the comment above trayMenu's closing brace for why this has
         // to be wired explicitly instead of just nesting optionsMenu
         // declaratively inside trayMenu. Position is deterministic given

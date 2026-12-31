@@ -26,6 +26,10 @@ public:
     // that id -- a no-op in that case. Called when a sticker is deleted.
     Q_INVOKABLE void removeRules(const QString &stickerId) const;
 
+    // Takes every sticker window, present and future, out of the task bar
+    // (or puts them back), through a KWin script that stays loaded.
+    Q_INVOKABLE void setSkipTaskbar(bool skip) const;
+
     // Applies or removes the per-sticker "all desktops" (pin) rule. Pinning
     // writes a title+wmclass-matched Force rule (see setPinned()'s .cpp
     // comments for the exact keys); the rule alone is sufficient because

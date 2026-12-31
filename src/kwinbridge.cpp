@@ -548,6 +548,59 @@ void KWinBridge::updatePositionRule(const QString &stickerId, const QString &win
     reconfigureKWin();
 }
 
+void KWinBridge::setSkipTaskbar(bool skip) const
+{
+    // Same fixed-path, load-and-leave-running approach as startPositionWatch()
+    // below. Matched by window class as well as caption: unlike the position
+    // watch, this one changes the window, and another application's window
+    // may well be titled "Sticker ...".
+    const QString scriptPath = QDir::tempPath() + QStringLiteral("/desktop-stickers-taskbar.js");
+    QFile scriptFile(scriptPath);
+    if (!scriptFile.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+        return;
+    }
+    QTextStream stream(&scriptFile);
+    stream << QStringLiteral(
+        "function desktopStickersTaskbar(win) {\n"
+        "    var cls = String(win.resourceClass);\n"
+        "    if (cls !== \"io.github.javierlobo.desktopstickers\" && cls !== \"desktop-stickers\") return;\n"
+        "    if (win.caption.indexOf(\"Sticker \") !== 0) return;\n"
+        "    win.skipTaskbar = %1;\n"
+        "}\n"
+        "var desktopStickersWins = workspace.windowList();\n"
+        "for (var i = 0; i < desktopStickersWins.length; i++) {\n"
+        "    desktopStickersTaskbar(desktopStickersWins[i]);\n"
+        "}\n"
+        "workspace.windowAdded.connect(desktopStickersTaskbar);\n"
+    ).arg(skip ? QStringLiteral("true") : QStringLiteral("false"));
+    stream.flush();
+    scriptFile.close();
+
+    const QString pluginName = QStringLiteral("desktop-stickers-taskbar");
+
+    // Unloading also drops the previous value's windowAdded connection.
+    QProcess::execute(QStringLiteral("qdbus6"),
+        {QStringLiteral("org.kde.KWin"), QStringLiteral("/Scripting"),
+         QStringLiteral("org.kde.kwin.Scripting.unloadScript"), pluginName});
+
+    QProcess loadProcess;
+    loadProcess.start(QStringLiteral("qdbus6"),
+        {QStringLiteral("org.kde.KWin"), QStringLiteral("/Scripting"),
+         QStringLiteral("org.kde.kwin.Scripting.loadScript"),
+         scriptPath, pluginName});
+    loadProcess.waitForFinished();
+    const QString scriptId = QString::fromUtf8(loadProcess.readAllStandardOutput()).trimmed();
+
+    bool idOk = false;
+    const int id = scriptId.toInt(&idOk);
+    if (idOk && id >= 0) {
+        QProcess::execute(QStringLiteral("qdbus6"),
+            {QStringLiteral("org.kde.KWin"),
+             QStringLiteral("/Scripting/Script%1").arg(id),
+             QStringLiteral("org.kde.kwin.Script.run")});
+    }
+}
+
 void KWinBridge::startPositionWatch() const
 {
     // Not a QTemporaryFile: this script must go on being readable/valid for

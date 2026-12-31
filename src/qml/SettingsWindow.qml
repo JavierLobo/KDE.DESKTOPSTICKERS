@@ -8,6 +8,7 @@ import "SettingsManager.js" as Settings
 import "StickerManager.js" as Manager
 import Stickers.System as System
 import Stickers.Storage as App
+import Stickers.KWin as KWin
 
 Window {
     id: settingsWindow
@@ -114,6 +115,7 @@ Window {
         appearance = defaults.appearance
         behavior = defaults.behavior
         desktops = defaults.desktops
+        KWin.KWinBridge.setSkipTaskbar(behavior.taskbarMode === "hidden")
         System.SystemIntegration.setAutostartEnabled(defaults.system.autostartEnabled)
         autostartCheck.checked = System.SystemIntegration.isAutostartEnabled()
     }
@@ -535,6 +537,19 @@ Window {
                                 Switch {
                                     checked: behavior.markdownToolbarVisibleByDefault
                                     onToggled: setBehavior("markdownToolbarVisibleByDefault", checked)
+                                }
+                            }
+                            SettingsRow {
+                                label: I18n.t("Settings.behavior.taskbarLabel")
+
+                                ComboBox {
+                                    Layout.preferredWidth: 190
+                                    model: [I18n.t("Settings.behavior.taskbarPerSticker"), I18n.t("Settings.behavior.taskbarHidden")]
+                                    Component.onCompleted: currentIndex = behavior.taskbarMode === "hidden" ? 1 : 0
+                                    onActivated: {
+                                        setBehavior("taskbarMode", currentIndex === 1 ? "hidden" : "perSticker")
+                                        KWin.KWinBridge.setSkipTaskbar(currentIndex === 1)
+                                    }
                                 }
                             }
                             SettingsRow {
