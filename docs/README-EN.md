@@ -53,8 +53,8 @@ full guide (first launch, sample data, troubleshooting) and
   with the real position (reported by KWin, not Qt) persisted after
   every drag and restored on restart, via a per-sticker KWin window rule
   (`desktopstickers-sticker-<id>`)
-- Resize from the bottom-right corner, with size persisted and restored
-  the same way as position
+- Resize from any edge or corner (the opposite side stays put), with size
+  persisted and restored on restart
 - Stickers stack like any other window: they go behind whichever
   application has focus, on both Wayland and X11 (they don't stay
   "always on top")
@@ -66,19 +66,22 @@ full guide (first launch, sample data, troubleshooting) and
 - Text editing in **full Markdown** (headings, tables, code, quotes,
   lists, bold/italics, links, checkboxes), with automatic toggling:
   click to edit, lose focus to return to the rendered preview
-- **Markdown formatting toolbar** while editing: bold, italic,
-  underline (`<u>…</u>`, Ctrl+U), strikethrough, H1-H3 headings, bullet list, numbered list, task list,
-  link, image, inline code, quote, code block, horizontal rule, and table
-  (with a row/column picker) — every button toggles the selection and has
-  its own keyboard shortcut. As the sticker shrinks, lower-priority
+- **Markdown formatting toolbar** while editing, in six groups separated by
+  `|`: styles (bold, italic, underline `<u>…</u>`, strikethrough), editing
+  (undo, redo, clear formatting), H1-H3 headings, lists (bullet, numbered,
+  task, outdent, indent), text (link, inline code, quote) and insert (image,
+  table with a row/column picker, callout, footnote, date and time, code
+  block, horizontal rule). Pressing a style again removes it, and on several
+  lines it applies line by line. As the sticker shrinks, lower-priority
   buttons progressively collapse right-to-left behind a "more options"
   button; the whole toolbar can be hidden from the sticker header or by
   default from Settings
 - In the preview, links are clickable (open via the system's URL
   handler) and fenced code blocks render in a box with a distinct
-  background
+  background, keeping their indentation, in the system's monospace font
 - Selectable preview text: dragging selects it (code blocks included)
-  and Ctrl+C copies it; a plain click still enters edit mode
+  and Ctrl+C copies it; a plain click, on empty areas too, enters edit mode.
+  On a newly created sticker the placeholder text comes selected
 - Readable nested lists: sub-bullets render with a dash (`-`) and a
   4-space indent, and nested numbered lists continue their parent's
   numbering (`1.` → `1.1` → `1.2.1`)
@@ -119,7 +122,8 @@ full guide (first launch, sample data, troubleshooting) and
   closing them
 - **Settings panel** (tray icon right-click → Options → Settings):
   appearance (color/fonts), behavior (default Markdown toolbar
-  visibility, delete confirmation, tray left-click action), system
+  visibility, task bar —one entry per sticker or none—, delete confirmation,
+  tray left-click action: Panel, new sticker or show/hide), system
   (autostart, data path with an "open folder" button, export/import
   backup), and languages
 - **Multi-language interface**: language selector in Settings, each

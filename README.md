@@ -36,14 +36,16 @@ desktop.
 
 ## Highlights
 
-- Independent, draggable and resizable windows, with position and size
+- Independent, draggable windows, resizable from any edge, with position and size
   persisted through KWin window rules; they stack like any other window
   (they don't stay always on top)
 - Each sticker remembers whether it was open or closed across restarts,
   and the tray can **hide/show** every sticker at once
 - Per-sticker pin to show it on all virtual desktops at the same time
+- Optionally keep the stickers out of the task bar
 - **Full Markdown** editing with a formatting toolbar (bold, italic,
-  underline, headings, lists, tables, links, quotes, code blocks...), a
+  underline, headings, lists, tables, links, quotes, callouts, footnotes,
+  code blocks...), undo/redo, a
   cut/copy/paste context menu, and a rendered preview when focus is lost
   — with selectable text and nested lists numbered hierarchically
   (`1.1`, `1.2.1`)

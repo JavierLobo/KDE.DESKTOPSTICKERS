@@ -53,8 +53,8 @@ para el checklist manual de verificación.
   con la posición real (reportada por KWin, no por Qt) persistida tras cada
   arrastre y restaurada al reiniciar la app, vía una regla de ventana de
   KWin por sticker (`desktopstickers-sticker-<id>`)
-- Redimensionar desde la esquina inferior derecha, con el tamaño persistido
-  y restaurado igual que la posición
+- Redimensionar desde cualquier borde o esquina (el lado opuesto no se
+  mueve), con el tamaño persistido y restaurado al reiniciar
 - Los stickers se apilan como cualquier otra ventana: quedan por debajo de
   la aplicación que tenga el foco, tanto en Wayland como en X11 (no se
   quedan "siempre encima")
@@ -67,21 +67,25 @@ para el checklist manual de verificación.
   citas, listas, negrita/cursiva, enlaces, checkboxes), con alternancia
   automática: clic para editar, perder el foco para volver a la vista
   previa renderizada
-- **Barra de formato Markdown** al editar: negrita, cursiva, subrayado
-  (`<u>…</u>`, Ctrl+U), tachado,
-  encabezados H1-H3, viñetas, lista numerada, tareas, enlace, imagen,
-  código en línea, cita, bloque de código, línea horizontal y tabla (con
-  selector de filas/columnas) — cada botón actúa como *toggle* sobre la
-  selección, con atajo de teclado propio. Al estrechar el sticker, los
+- **Barra de formato Markdown** al editar, en seis grupos separados por `|`:
+  estilos (negrita, cursiva, subrayado `<u>…</u>`, tachado), edición
+  (deshacer, rehacer, quitar formato), encabezados H1-H3, listas (viñetas,
+  numerada, tareas, reducir y aumentar sangría), texto (enlace, código en
+  línea, cita) e inserción (imagen, tabla con selector de filas/columnas,
+  aviso destacado, nota al pie, fecha y hora, bloque de código, línea
+  horizontal). Los estilos se quitan al volver a pulsarlos y, sobre varias
+  líneas, se aplican línea a línea. Al estrechar el sticker, los
   botones con menos prioridad se ocultan progresivamente de derecha a
   izquierda detrás de un botón "más opciones"; se puede ocultar del todo
   desde el header del sticker o por defecto desde Settings
 - En la vista previa, los enlaces son clicables (se abren con la aplicación
   predeterminada del sistema) y los bloques de código se muestran en una caja con
-  fondo diferenciado
+  fondo diferenciado, conservando el sangrado y con la fuente monoespaciada
+  del sistema
 - Texto seleccionable en la vista previa: arrastrar selecciona (también
-  dentro de los bloques de código) y Ctrl+C copia; un clic simple sigue
-  entrando en edición
+  dentro de los bloques de código) y Ctrl+C copia; un clic simple, también en
+  las zonas sin texto, entra en edición. En un sticker recién creado el texto
+  inicial aparece seleccionado
 - Listas anidadas legibles: las subviñetas se muestran con guion (`-`) y
   sangría de 4 espacios, y las listas numeradas anidadas continúan la
   numeración del padre (`1.` → `1.1` → `1.2.1`)
@@ -122,8 +126,9 @@ para el checklist manual de verificación.
   Salir desde la bandeja o cerrar la sesión no cuenta como cerrarlos
 - **Panel de Opciones/Settings** (clic derecho en la bandeja → Opciones →
   Configuración): apariencia (color/fuentes), comportamiento (barra
-  Markdown por defecto, confirmación al borrar, acción del clic izquierdo
-  de la bandeja), sistema (autostart, ruta de datos con botón "abrir
+  Markdown por defecto, barra de tareas —una entrada por sticker o ninguna—,
+  confirmación al borrar, acción del clic izquierdo de la bandeja: Panel,
+  nuevo sticker o mostrar/ocultar), sistema (autostart, ruta de datos con botón "abrir
   carpeta", exportar/importar copia de seguridad) e idiomas
 - **Interfaz multi-idioma**: selector de idioma en Settings, con el nombre
   de cada idioma escrito en sí mismo (ej. "Español", no "Spanish") junto a

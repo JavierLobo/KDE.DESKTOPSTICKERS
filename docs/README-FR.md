@@ -54,8 +54,8 @@ pour le guide complet (premier lancement, données de test, dépannage) et
   KWin, pas par Qt) persistée après chaque déplacement et restaurée au
   redémarrage, via une règle de fenêtre KWin par sticker
   (`desktopstickers-sticker-<id>`)
-- Redimensionner depuis le coin inférieur droit, avec la taille
-  persistée et restaurée de la même façon que la position
+- Redimensionner depuis n'importe quel bord ou coin (le côté opposé ne
+  bouge pas), avec la taille persistée et restaurée au redémarrage
 - Les stickers s'empilent comme n'importe quelle autre fenêtre : ils
   passent derrière l'application qui a le focus, sous Wayland comme sous
   X11 (ils ne restent pas « toujours au premier plan »)
@@ -69,21 +69,27 @@ pour le guide complet (premier lancement, données de test, dépannage) et
   citations, listes, gras/italique, liens, cases à cocher), avec bascule
   automatique : cliquer pour éditer, perdre le focus pour revenir à
   l'aperçu rendu
-- **Barre de formatage Markdown** pendant l'édition : gras, italique,
-  souligné (`<u>…</u>`, Ctrl+U), barré, titres H1-H3, liste à puces, liste numérotée, liste de tâches,
-  lien, image, code en ligne, citation, bloc de code, ligne horizontale
-  et tableau (avec un sélecteur de lignes/colonnes) — chaque bouton
-  applique un *toggle* sur la sélection et possède son propre raccourci
-  clavier. Quand le sticker rétrécit, les boutons les moins prioritaires
-  se replient progressivement de droite à gauche derrière un bouton
-  « plus d'options » ; la barre entière peut être masquée depuis l'en-tête
-  du sticker ou par défaut depuis les Paramètres
-- Dans l'aperçu, les liens sont cliquables (ouverts via le gestionnaire
-  d'URL du système) et les blocs de code s'affichent dans un encadré au
-  fond distinct
+- **Barre de formatage Markdown** pendant l'édition, en six groupes
+  séparés par `|` : styles (gras, italique, souligné `<u>…</u>`, barré),
+  édition (annuler, rétablir, effacer la mise en forme), titres H1-H3,
+  listes (à puces, numérotée, de tâches, diminuer et augmenter le
+  retrait), texte (lien, code en ligne, citation) et insertion (image,
+  tableau avec sélecteur de lignes/colonnes, encadré, note de bas de
+  page, date et heure, bloc de code, ligne horizontale). Appuyer de
+  nouveau sur un style le retire et, sur plusieurs lignes, il s'applique
+  ligne par ligne. Quand le sticker rétrécit, les boutons les moins
+  prioritaires se replient progressivement de droite à gauche derrière un
+  bouton « plus d'options » ; la barre entière peut être masquée depuis
+  l'en-tête du sticker ou par défaut depuis les Paramètres
+- Dans l'aperçu, les liens sont cliquables (ouverts avec
+  l'application par défaut du système) et les blocs de code s'affichent
+  dans un encadré au
+  fond distinct, en conservant leur indentation, avec la police à chasse
+  fixe du système
 - Texte sélectionnable dans l'aperçu : un glisser le sélectionne (y
-  compris dans les blocs de code) et Ctrl+C le copie ; un simple clic
-  ouvre toujours l'édition
+  compris dans les blocs de code) et Ctrl+C le copie ; un simple clic,
+  même sur une zone sans texte, ouvre l'édition. Sur un sticker tout juste
+  créé, le texte initial est déjà sélectionné
 - Listes imbriquées lisibles : les sous-puces s'affichent avec un tiret
   (`-`) et un retrait de 4 espaces, et les listes numérotées imbriquées
   prolongent la numérotation du parent (`1.` → `1.1` → `1.2.1`)
@@ -95,8 +101,9 @@ pour le guide complet (premier lancement, données de test, dépannage) et
 - Contenu défilant : une longue note ne déborde jamais du sticker, et la
   zone d'édition défile automatiquement pour garder le curseur visible
   pendant la saisie
-- Couleur de fond : aléatoire, accentuation du système (suit le thème
-  Plasma en direct) ou une couleur fixe choisie — configurable dans les
+- Couleur de fond : aléatoire, couleur d'accentuation du système (suit le
+  thème Plasma en direct) ou une couleur fixe choisie
+  par l'utilisateur — configurable dans les
   Paramètres (Apparence)
 - Police et taille de caractères configurables depuis les Paramètres :
   une liste de préférence ordonnée (ex. « Times New Roman » →
@@ -131,10 +138,12 @@ pour le guide complet (premier lancement, données de test, dépannage) et
   notification ou fermer la session ne compte pas comme les fermer
 - **Panneau des Paramètres** (clic droit sur l'icône de la zone de
   notification → Options → Paramètres) : apparence (couleur/polices),
-  comportement (visibilité par défaut de la barre Markdown, confirmation
-  de suppression, action du clic gauche sur l'icône), système (démarrage
-  automatique, chemin des données avec un bouton « ouvrir le dossier »,
-  export/import de sauvegarde), et langues
+  comportement (visibilité par défaut de la barre Markdown, barre des
+  tâches — une entrée par sticker ou aucune —, confirmation de
+  suppression, action du clic gauche sur l'icône : panneau des
+  stickers, nouveau sticker ou afficher/masquer les stickers), système (démarrage automatique, chemin des
+  données avec un bouton « ouvrir le dossier », export/import de
+  sauvegarde), et langues
 - **Interface multilingue** : sélecteur de langue dans les Paramètres,
   le nom de chaque langue étant écrit dans cette langue elle-même
   (ex. « Español », pas « Spanish »), à côté de son drapeau. Disponible

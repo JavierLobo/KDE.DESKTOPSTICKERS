@@ -252,11 +252,15 @@ Window {
                 readonly property bool renaming: panelWindow.renamingId === modelData.id
                 readonly property bool selected: panelWindow.isSelected(modelData.id)
                 readonly property bool current: listView.currentIndex === index
+                // A HoverHandler, not rowMouse.containsMouse: the latter turns
+                // false while the pointer is over the row's own buttons, which
+                // hid them, which made it true again -- they flickered.
+                HoverHandler { id: rowHover }
 
                 Rectangle {
                     anchors.fill: parent
                     color: rowItem.selected ? pal.highlight
-                           : ((rowItem.current || rowMouse.containsMouse) ? pal.alternateBase : "transparent")
+                           : ((rowItem.current || rowHover.hovered) ? pal.alternateBase : "transparent")
                     opacity: rowItem.selected ? 0.35 : 1.0
                 }
 
@@ -314,6 +318,11 @@ Window {
 
                     ColumnLayout {
                         Layout.fillWidth: true
+                        // Zero, so a long snippet's own width never pushes
+                        // into the buttons: the column gets what is left over
+                        // and the labels elide there.
+                        Layout.minimumWidth: 0
+                        Layout.preferredWidth: 0
                         spacing: 2
                         visible: !rowItem.renaming
 
@@ -381,12 +390,13 @@ Window {
 
                     RowLayout {
                         spacing: 2
-                        // Visible on hover, keyboard focus (Tab), or when
-                        // this row is the ListView's current (arrow-key
-                        // navigated) row -- never while renaming, the text
-                        // field takes that space instead.
-                        visible: (rowMouse.containsMouse || rowItem.current || pinButton.activeFocus || deleteButton.activeFocus)
-                                 && !rowItem.renaming
+                        // Shown on hover, keyboard focus (Tab), or when this
+                        // row is the ListView's current (arrow-key navigated)
+                        // row. Their space is always reserved (opacity, not
+                        // visible) so the text doesn't reflow -- except while
+                        // renaming, when the text field takes it.
+                        visible: !rowItem.renaming
+                        opacity: (rowHover.hovered || rowItem.current || pinButton.activeFocus || deleteButton.activeFocus) ? 1 : 0
 
                         Button {
                             id: pinButton

@@ -60,8 +60,8 @@ la app, vuelven a aparecer.
 ## Editar
 
 Haz clic dentro del sticker para editar en Markdown — aparece la barra de
-formato (negrita, cursiva, subrayado, encabezados, listas, tablas,
-enlaces...) sobre el área de texto. Haz clic fuera para volver a la vista
+formato (negrita, cursiva, subrayado, deshacer, encabezados, listas,
+enlaces, tablas, avisos, notas al pie...) sobre el área de texto. Haz clic fuera para volver a la vista
 previa renderizada.
 
 - **Seleccionar y copiar en la vista previa:** arrastra sobre el texto para
@@ -69,6 +69,8 @@ previa renderizada.
   edición.
 - **Menú contextual:** en edición, clic derecho abre Deshacer, Rehacer,
   Cortar, Copiar, Pegar y Seleccionar todo, sin salir del modo edición.
+- **Quitar un estilo:** vuelve a pulsar su botón, o usa **Tx** para quitar
+  todo el formato de la selección.
 - **Sublistas:** Tab sangra la línea (o las líneas seleccionadas) 4
   espacios y Shift+Tab lo deshace. En la vista previa, las subviñetas se
   muestran con guion (`-`) y las listas numeradas anidadas como `1.1`,
@@ -81,7 +83,7 @@ previa renderizada.
 - Botón 📍/📌 en el header: alterna si el sticker es visible en todos
   los escritorios virtuales (📌) o solo en el suyo (📍). Por defecto,
   todo sticker nuevo empieza sin pin (configurable en Settings).
-- Arrastra desde la esquina inferior derecha para redimensionar.
+- Arrastra cualquier borde o esquina para redimensionar.
 
 ## Panel de Opciones/Settings
 
@@ -91,8 +93,10 @@ abre el panel con cuatro secciones:
 - **Apariencia**: color por defecto de los stickers nuevos (aleatorio,
   acento del sistema o fijo), lista de preferencia de fuentes y tamaño
   de letra
-- **Comportamiento**: barra de formato Markdown visible por defecto,
-  confirmación antes de borrar, acción del clic izquierdo de la bandeja
+- **Comportamiento**: barra de formato Markdown visible por defecto, si los
+  stickers aparecen en la barra de tareas, confirmación antes de borrar y
+  acción del clic izquierdo de la bandeja (Panel, nuevo sticker o
+  mostrar/ocultar)
 - **Sistema**: autostart on/off, ruta de datos (con botón "abrir
   carpeta"), exportar/importar copia de seguridad
 - **Idiomas**: selector de idioma de la interfaz

@@ -6,6 +6,7 @@ import StickersApp
 import "StickerManager.js" as Manager
 import "SettingsManager.js" as Settings
 import Stickers.KWin as KWin
+import Stickers.System as System
 
 Window {
     id: mainWindow
@@ -27,7 +28,12 @@ Window {
     // property does not affect the ScrollView's rendering, so the flag has
     // to live one level up and drive both ScrollViews' visible bindings.
     property bool editing: false
-    onEditingChanged: if (editing) editArea.forceActiveFocus()
+    onEditingChanged: {
+        if (!editing) return
+        editArea.forceActiveFocus()
+        // An untouched new sticker: typing replaces the placeholder.
+        if (stickerText === Manager.DEFAULT_STICKER_TEXT) editArea.selectAll()
+    }
     // Shared by editArea's onActiveFocusChanged and the overflow-menu
     // watcher below -- only actually commits if editArea still doesn't
     // have focus at the moment this runs (both callers defer/wait exactly
@@ -73,8 +79,23 @@ Window {
     // reference, set from Main.qml at creation time, is required instead.
     property var appRoot: null
 
+    // Set once a resize grip is used. Saving on size changes (not only on
+    // KWin's end-of-resize notice) keeps the size on other window managers;
+    // the flag keeps sizes the compositor imposes on its own out of it.
+    property bool userResized: false
+    onWidthChanged: if (userResized) sizeTimer.restart()
+    onHeightChanged: if (userResized) sizeTimer.restart()
+
+    Timer {
+        id: sizeTimer
+        interval: 300
+        onTriggered: Manager.updateSize(mainWindow.stickerId, mainWindow.width, mainWindow.height)
+    }
+
     width: posWidth
     height: posHeight
+    minimumWidth: 210
+    minimumHeight: 120
     x: posX
     y: posY
     visible: true
@@ -136,6 +157,8 @@ Window {
         interval: 300
         onTriggered: {
             if (positionDirty) {
+                // KWin reports the end of a resize the same way as a move.
+                Manager.updateSize(stickerId, mainWindow.width, mainWindow.height)
                 var realPos = KWin.KWinBridge.queryRealGeometry(mainWindow.title)
                 // KWinBridge::queryRealGeometry() (src/kwinbridge.cpp) uses
                 // QPointF(-1, -1) as its one and only *failure* sentinel --
@@ -172,43 +195,11 @@ Window {
         color: stickerColor
         radius: 8
 
-        MouseArea {
-            id: resizeArea
-            width: 14
-            height: 14
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
+        ResizeHandles {
+            anchors.fill: parent
             z: 10
-            cursorShape: Qt.SizeFDiagCursor
-
-            // NOT a delta-from-press-position calculation (that was tried
-            // first and empirically measured, via real synthetic drags
-            // cross-checked against KWin's on-screen window geometry, to
-            // grow the window at only ~50% of the actual cursor travel
-            // distance). Root cause: this MouseArea is anchored to
-            // parent.right/parent.bottom, so its own local origin moves
-            // every time mainWindow.width/height changes -- QML re-evaluates
-            // anchors synchronously, before the next input event is
-            // processed. That makes mouse.x/mouse.y (local coordinates)
-            // measured against a reference frame that has already shifted
-            // by the resize applied on the previous event, so comparing
-            // against the position captured at press time double-counts the
-            // shift and the recursion converges to roughly half the true
-            // delta. Using the CURRENT width/height instead of a press-time
-            // snapshot cancels that shift algebraically: mouse.x is always
-            // relative to the handle's current (already-shifted) origin, so
-            // "current width + (mouse.x - handle width)" reconstructs the
-            // absolute cursor position without compounding prior frames.
-            onPositionChanged: (mouse) => {
-                if (!pressed) return
-                var newWidth = mainWindow.width + (mouse.x - resizeArea.width)
-                var newHeight = mainWindow.height + (mouse.y - resizeArea.height)
-                mainWindow.width = Math.max(210, newWidth)
-                mainWindow.height = Math.max(120, newHeight)
-            }
-            onReleased: {
-                Manager.updateSize(stickerId, mainWindow.width, mainWindow.height)
-            }
+            target: mainWindow
+            onResizeStarted: mainWindow.userResized = true
         }
 
         ColumnLayout {
@@ -381,6 +372,20 @@ Window {
                     visible: !mainWindow.editing
                     clip: true
 
+                    // A click anywhere without its own job edits: empty space
+                    // below a short note, bullets, gaps between blocks. It has
+                    // to live on the ScrollView's Flickable: a handler on an
+                    // ancestor of the ScrollView never gets the press.
+                    TapHandler {
+                        parent: previewScroll.contentItem
+                        onTapped: (eventPoint) => {
+                            var point = previewScroll.contentItem.mapToItem(preview, eventPoint.position.x, eventPoint.position.y)
+                            if (!mainWindow.hasOwnClick(preview, point.x, point.y)) {
+                                mainWindow.editing = true
+                            }
+                        }
+                    }
+
                     MarkdownView {
                         id: preview
                         width: previewScroll.availableWidth
@@ -409,16 +414,16 @@ Window {
                         visible: mainWindow.toolbarVisible
                         target: editArea
 
-                        // The moment the overflow Menu itself closes --
-                        // whether because the user picked an item (which
-                        // already restored focus via target.
-                        // forceActiveFocus()) or dismissed it without
-                        // picking anything (focus stays wherever it landed)
-                        // -- is exactly when editArea.onActiveFocusChanged's
-                        // own deferred check (skipped while this menu was
-                        // open) needs to run instead.
-                        onOverflowMenuOpenChanged: {
-                            if (!overflowMenuOpen) {
+                        onIndentRequested: (outdent) => {
+                            mainWindow.indentSelection(outdent)
+                            editArea.forceActiveFocus()
+                        }
+
+                        // Once a toolbar menu/popup closes -- after a pick
+                        // (which already restored focus) or dismissed -- run
+                        // the focus check editArea skipped while it was open.
+                        onPopupOpenChanged: {
+                            if (!popupOpen) {
                                 Qt.callLater(mainWindow.commitEditIfFocusLost)
                             }
                         }
@@ -438,6 +443,14 @@ Window {
                             padding: 10
                             font.family: mainWindow.stickerFontFamily
                             font.pixelSize: mainWindow.stickerFontSize
+                            // A literal tab (pasted text) is as wide as the four
+                            // spaces Tab inserts, not Qt's 80px default.
+                            tabStopDistance: editFontMetrics.advanceWidth("    ")
+
+                            FontMetrics {
+                                id: editFontMetrics
+                                font: editArea.font
+                            }
 
                             // Tab/Shift+Tab indent/outdent by 4 spaces instead of
                             // inserting a literal "\t" -- 4 spaces is what the
@@ -479,7 +492,7 @@ Window {
                                 // item. Skip entirely while it's open; the
                                 // Connections block below re-checks once it
                                 // actually closes.
-                                if (markdownToolbar.overflowMenuOpen) return
+                                if (markdownToolbar.popupOpen) return
                                 Qt.callLater(mainWindow.commitEditIfFocusLost)
                             }
                         }
@@ -487,6 +500,22 @@ Window {
                 }
             }
         }
+    }
+
+    // Whether the preview has something at (x, y) of `item` that acts on a
+    // click by itself: a link, or a MouseArea (footnote backref, <details>).
+    function hasOwnClick(item, x, y) {
+        var child = item.childAt(x, y)
+        while (child) {
+            var p = item.mapToItem(child, x, y)
+            if (child.linkAt !== undefined && child.linkAt(p.x, p.y) !== "") return true
+            if (child.containsMouse !== undefined && child.pressedButtons !== undefined) return true
+            x = p.x
+            y = p.y
+            item = child
+            child = item.childAt(x, y)
+        }
+        return false
     }
 
     // Indents (or, with outdent, un-indents) every line touched by the
@@ -511,8 +540,7 @@ Window {
             return out
         })
         var newBlock = newLines.join("\n")
-        editArea.remove(lineStart, lineEnd)
-        editArea.insert(lineStart, newBlock)
+        System.SystemIntegration.replaceText(editArea.textDocument, lineStart, lineEnd, newBlock)
         if (start === end) {
             editArea.cursorPosition = Math.max(lineStart, start + firstDelta)
         } else {

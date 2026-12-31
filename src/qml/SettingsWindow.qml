@@ -8,6 +8,7 @@ import "SettingsManager.js" as Settings
 import "StickerManager.js" as Manager
 import Stickers.System as System
 import Stickers.Storage as App
+import Stickers.KWin as KWin
 
 Window {
     id: settingsWindow
@@ -15,7 +16,7 @@ Window {
     minimumWidth: 420
     // Sized to content instead of a fixed height -- capped to 85% of the
     // screen so a long font-preference list still scrolls (via the
-    // ScrollView below) rather than growing the window off-screen.
+    // Flickable below) rather than growing the window off-screen.
     height: Math.min(mainColumn.implicitHeight + footerRow.implicitHeight + 96,
                       (Screen.height || 1000) * 0.85)
     minimumHeight: 320
@@ -114,6 +115,7 @@ Window {
         appearance = defaults.appearance
         behavior = defaults.behavior
         desktops = defaults.desktops
+        KWin.KWinBridge.setSkipTaskbar(behavior.taskbarMode === "hidden")
         System.SystemIntegration.setAutostartEnabled(defaults.system.autostartEnabled)
         autostartCheck.checked = System.SystemIntegration.isAutostartEnabled()
     }
@@ -135,38 +137,20 @@ Window {
             Layout.fillHeight: true
             Layout.margins: 16
 
-            ScrollView {
+            // A plain Flickable, not a ScrollView: no scrollbar is wanted, and
+            // ScrollView discards mouse drags, which would leave the wheel as
+            // the only way to scroll.
+            Flickable {
                 id: scrollArea
                 anchors.fill: parent
                 clip: true
-                // Basic style's scrollbar is a transient overlay that
-                // floats ON TOP of content rather than reserving its own
-                // lane -- it was covering the right edge of every row's
-                // controls. AlwaysOn keeps it visibly present (matching
-                // normal desktop scrollbar behavior) and, combined with
-                // reserving space in mainColumn's width below, gives it a
-                // real gutter instead of overlapping.
-                ScrollBar.vertical.policy: ScrollBar.AlwaysOn
+                boundsBehavior: Flickable.StopAtBounds
+                contentWidth: width
+                contentHeight: mainColumn.implicitHeight
 
-                // ScrollView wraps its content in a Flickable whose
-                // contentWidth is normally derived FROM the child's own
-                // implicit width -- binding mainColumn's width to
-                // `parent.width` (the Flickable) is circular and resolves
-                // to mainColumn's shrink-to-fit width instead of the
-                // viewport's, so every row's label column collapses to a
-                // sliver and wide rows (e.g. the color segmented control)
-                // get silently pushed off into unreachable horizontal
-                // scroll instead of wrapping/fitting. Binding to
-                // contentArea's width (computed by the OUTER Layout,
-                // outside this ScrollView/Flickable) breaks the cycle.
                 ColumnLayout {
                     id: mainColumn
-                    // Reserve a fixed gutter for the scrollbar (its own
-                    // implicit width varies slightly by style/theme, but a
-                    // real OS scrollbar lane is consistently in this
-                    // ballpark) so it sits beside the controls, not on top
-                    // of them.
-                    width: contentArea.width - 16
+                    width: contentArea.width
                     spacing: 24
 
                     // ---------------------------------------------------- Apariencia
@@ -310,7 +294,7 @@ Window {
 
                                 Rectangle {
                                     anchors.fill: parent
-                                    color: dragHandler.active ? pal.alternateBase : "transparent"
+                                    color: gripArea.pressed ? pal.alternateBase : "transparent"
                                 }
 
                                 RowLayout {
@@ -325,12 +309,19 @@ Window {
                                         opacity: 0.5
                                         Accessible.name: I18n.tf("Settings.appearance.dragHandle", [fontRowScope.family])
 
-                                        DragHandler {
-                                            id: dragHandler
-                                            target: null
-                                            onTranslationChanged: {
-                                                if (!active) return
-                                                var newY = fontRowScope.y + translation.y
+                                        // A MouseArea with preventStealing, so the
+                                        // window's Flickable cannot turn a reorder
+                                        // drag into a scroll.
+                                        MouseArea {
+                                            id: gripArea
+                                            anchors.fill: parent
+                                            preventStealing: true
+                                            cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+                                            property real startY: 0
+                                            onPressed: (mouse) => startY = mouse.y
+                                            onPositionChanged: (mouse) => {
+                                                if (!pressed) return
+                                                var newY = fontRowScope.y + mouse.y - startY
                                                 var targetIndex = Math.round(newY / fontRowScope.height)
                                                 targetIndex = Math.max(0, Math.min(fontListView.count - 1, targetIndex))
                                                 if (targetIndex !== fontRowScope.index) {
@@ -546,6 +537,19 @@ Window {
                                 }
                             }
                             SettingsRow {
+                                label: I18n.t("Settings.behavior.taskbarLabel")
+
+                                ComboBox {
+                                    Layout.preferredWidth: 190
+                                    model: [I18n.t("Settings.behavior.taskbarPerSticker"), I18n.t("Settings.behavior.taskbarHidden")]
+                                    Component.onCompleted: currentIndex = behavior.taskbarMode === "hidden" ? 1 : 0
+                                    onActivated: {
+                                        setBehavior("taskbarMode", currentIndex === 1 ? "hidden" : "perSticker")
+                                        KWin.KWinBridge.setSkipTaskbar(currentIndex === 1)
+                                    }
+                                }
+                            }
+                            SettingsRow {
                                 label: I18n.t("Settings.behavior.askBeforeDeleting")
                                 Switch {
                                     checked: behavior.askBeforeDeleting
@@ -588,9 +592,11 @@ Window {
                                     // word for the same concept -- reuses
                                     // Main.trayMenu.newSticker verbatim since
                                     // that one really is the identical string.
-                                    model: [I18n.t("Settings.behavior.trayClickOpenPanel"), I18n.t("Main.trayMenu.newSticker")]
-                                    Component.onCompleted: currentIndex = behavior.trayLeftClickAction === "newSticker" ? 1 : 0
-                                    onActivated: setBehavior("trayLeftClickAction", currentIndex === 1 ? "newSticker" : "openPanel")
+                                    model: [I18n.t("Settings.behavior.trayClickOpenPanel"), I18n.t("Main.trayMenu.newSticker"),
+                                            I18n.t("Settings.behavior.trayClickToggleHidden")]
+                                    readonly property var actionValues: ["openPanel", "newSticker", "toggleHidden"]
+                                    Component.onCompleted: currentIndex = Math.max(0, actionValues.indexOf(behavior.trayLeftClickAction))
+                                    onActivated: setBehavior("trayLeftClickAction", actionValues[currentIndex])
                                 }
                             }
                         }

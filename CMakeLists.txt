@@ -5,7 +5,7 @@ cmake_minimum_required(VERSION 3.16)
 # hand-bumped default. Plain local builds (install.sh included) don't pass
 # this, so they just get the fallback below.
 if(NOT DEFINED APP_VERSION)
-    set(APP_VERSION "1.2.0")
+    set(APP_VERSION "1.2.1")
 endif()
 project(desktop-stickers VERSION ${APP_VERSION} LANGUAGES CXX)
 
@@ -69,6 +69,7 @@ qt_add_qml_module(desktop-stickers
     QML_FILES
         src/qml/Main.qml
         src/qml/StickerWindow.qml
+        src/qml/ResizeHandles.qml
         src/qml/MarkdownView.qml
         src/qml/ColorPalette.qml
         src/qml/StickerPanel.qml
@@ -139,6 +140,7 @@ qt_target_qml_sources(desktop-stickers
         src/code/settingsStorage.js
         src/code/markdownParser.js
         src/code/syntaxHighlight.js
+        src/code/markdownEdit.js
     NO_CACHEGEN
 )
 

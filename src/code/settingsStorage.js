@@ -36,7 +36,8 @@ function defaultSettings() {
         behavior: {
             markdownToolbarVisibleByDefault: true,
             askBeforeDeleting: true,
-            trayLeftClickAction: "openPanel" // "openPanel" | "newSticker"
+            taskbarMode: "perSticker", // "perSticker" | "hidden"
+            trayLeftClickAction: "openPanel" // "openPanel" | "newSticker" | "toggleHidden"
         },
         desktops: {
             pinNewStickersByDefault: false

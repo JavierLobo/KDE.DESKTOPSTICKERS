@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QObject>
+#include <QQuickTextDocument>
 #include <QString>
 #include <QStringList>
 
@@ -37,6 +38,14 @@ public:
     // QML against this list (a few hundred entries at most -- cheap to
     // filter per keystroke without needing a C++-side query).
     Q_INVOKABLE QStringList installedFontFamilies() const;
+
+    // The family of the system's fixed-width font, for code blocks.
+    Q_INVOKABLE QString fixedFontFamily() const;
+
+    // Replaces [start, end) of a TextArea's document with `text` as ONE undo
+    // step -- QML can only remove() and then insert(), and undoing between
+    // the two shows the text missing.
+    Q_INVOKABLE void replaceText(QQuickTextDocument *document, int start, int end, const QString &text) const;
 
     // Case-insensitive membership check against the same installed-font
     // list, used to flag a user-entered family that isn't actually on this

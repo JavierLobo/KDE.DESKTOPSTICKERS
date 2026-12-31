@@ -49,7 +49,7 @@ riaprili dal menu del vassoio o dal Pannello degli Sticker.
 
 ## Crea il tuo primo sticker
 
-- Click sull'icona nel vassoio → "Nuevo sticker", oppure
+- Click sull'icona nel vassoio → "Nuovo sticker", oppure
 - Click sul pulsante "+" di qualsiasi sticker esistente
 
 ## Nascondere e mostrare
@@ -62,15 +62,18 @@ ricompaiono.
 ## Modifica
 
 Click all'interno di uno sticker per modificarlo in Markdown — la
-barra degli strumenti di formattazione (grassetto, titoli, elenchi,
-tabelle, link...) appare sopra l'area di testo. Click all'esterno per
-tornare all'anteprima renderizzata.
+barra degli strumenti di formattazione (grassetto, corsivo, sottolineato, annulla, titoli,
+elenchi, link, tabelle, riquadri di avviso, note a piè di pagina...)
+appare sopra l'area di testo. Click all'esterno per tornare
+all'anteprima renderizzata.
 
 - **Selezionare e copiare nell'anteprima:** trascina sul testo per
   selezionarlo e premi Ctrl+C. Un semplice click (senza trascinare) apre
   la modifica.
 - **Menu contestuale:** in modifica, il click destro apre Annulla, Ripeti,
   Taglia, Copia, Incolla e Seleziona tutto, senza uscire dalla modifica.
+- **Rimuovere uno stile:** premi di nuovo il suo pulsante, oppure usa
+  **Tx** per cancellare tutta la formattazione della selezione.
 - **Sotto-elenchi:** Tab aumenta di 4 spazi il rientro della riga (o
   delle righe selezionate) e Shift+Tab lo annulla. Nell'anteprima i
   sotto-punti si mostrano con un trattino (`-`) e gli elenchi numerati
@@ -84,7 +87,7 @@ tornare all'anteprima renderizzata.
   tutti i desktop virtuali (📌) o solo sul proprio (📍). Per
   impostazione predefinita, i nuovi sticker partono senza pin
   (configurabile nelle Impostazioni).
-- Trascina dall'angolo in basso a destra per ridimensionare.
+- Trascina qualsiasi bordo o angolo per ridimensionare.
 
 ## Pannello delle Impostazioni
 
@@ -94,9 +97,10 @@ il pannello, con quattro sezioni:
 - **Aspetto**: colore predefinito per i nuovi sticker (casuale,
   accento di sistema o fisso), elenco di preferenza dei caratteri e
   dimensione del carattere
-- **Comportamento**: visibilità predefinita della barra degli
-  strumenti Markdown, conferma di eliminazione, azione del click
-  sinistro sul vassoio
+- **Comportamento**: visibilità predefinita della barra degli strumenti
+  Markdown, presenza degli sticker nella barra delle applicazioni,
+  conferma di eliminazione e azione del click sinistro sul vassoio
+  (Pannello, nuovo sticker o mostra/nascondi)
 - **Sistema**: avvio automatico attivo/disattivo, percorso dei dati
   (con pulsante "apri cartella"), backup di esportazione/importazione
 - **Lingue**: selettore della lingua dell'interfaccia
@@ -107,7 +111,7 @@ Informazioni.
 
 ## Pannello degli Sticker
 
-Click sinistro sull'icona nel vassoio (o "Panel de Stickers" nel menu)
+Click sinistro sull'icona nel vassoio (o "Pannello degli sticker" nel menu)
 apre l'elenco completo: ricerca per testo, ordinamento per
 recenti/alfabetico/colore, click per aprire una nota, un menu
 contestuale (apri, rinomina, duplica) e selezione multipla per

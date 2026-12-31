@@ -7,6 +7,8 @@
 #include <QFontDatabase>
 #include <QIODevice>
 #include <QStandardPaths>
+#include <QTextCursor>
+#include <QTextDocument>
 #include <QTextStream>
 
 namespace {
@@ -26,6 +28,22 @@ QString SystemIntegration::resolveFontFamily(const QStringList &preferredFamilie
         }
     }
     return fallback;
+}
+
+QString SystemIntegration::fixedFontFamily() const
+{
+    return QFontDatabase::systemFont(QFontDatabase::FixedFont).family();
+}
+
+void SystemIntegration::replaceText(QQuickTextDocument *document, int start, int end, const QString &text) const
+{
+    if (!document || !document->textDocument()) {
+        return;
+    }
+    QTextCursor cursor(document->textDocument());
+    cursor.setPosition(start);
+    cursor.setPosition(end, QTextCursor::KeepAnchor);
+    cursor.insertText(text);
 }
 
 QStringList SystemIntegration::installedFontFamilies() const

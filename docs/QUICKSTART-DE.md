@@ -51,7 +51,7 @@ geschlossen — öffne sie wieder über das Tray-Menü oder das Sticker-Panel.
 
 ## Deinen ersten Sticker erstellen
 
-- Klick auf das Tray-Symbol → "Nuevo sticker", oder
+- Klick auf das Tray-Symbol → "Neuer Sticker", oder
 - Klick auf die "+"-Schaltfläche eines vorhandenen Stickers
 
 ## Aus- und einblenden
@@ -64,9 +64,9 @@ Nach einem Neustart der App erscheinen sie wieder.
 ## Bearbeiten
 
 Klicke in einen Sticker, um ihn in Markdown zu bearbeiten — die
-Formatierungsleiste (fett, Überschriften, Listen, Tabellen, Links ...)
-erscheint über dem Textbereich. Klicke außerhalb, um zur gerenderten
-Vorschau zurückzukehren.
+Formatierungsleiste (fett, kursiv, unterstrichen, rückgängig, Überschriften, Listen, Links,
+Tabellen, Hinweiskästen, Fußnoten ...) erscheint über dem Textbereich.
+Klicke außerhalb, um zur gerenderten Vorschau zurückzukehren.
 
 - **In der Vorschau markieren und kopieren:** über den Text ziehen, um
   ihn zu markieren, dann Strg+C. Ein einfacher Klick (ohne Ziehen) öffnet
@@ -74,6 +74,8 @@ Vorschau zurückzukehren.
 - **Kontextmenü:** beim Bearbeiten öffnet ein Rechtsklick Rückgängig,
   Wiederholen, Ausschneiden, Kopieren, Einfügen und Alles auswählen, ohne
   die Bearbeitung zu verlassen.
+- **Stil entfernen:** drücke seine Schaltfläche erneut, oder entferne mit
+  **Tx** die gesamte Formatierung der Auswahl.
 - **Unterlisten:** Tab rückt die Zeile (oder die markierten Zeilen) um 4
   Leerzeichen ein, Umschalt+Tab macht es rückgängig. In der Vorschau
   erscheinen Unterpunkte mit Strich (`-`) und verschachtelte nummerierte
@@ -87,7 +89,8 @@ Vorschau zurückzukehren.
   allen virtuellen Arbeitsflächen sichtbar ist (📌) oder nur auf seiner
   eigenen (📍). Neue Sticker starten standardmäßig ohne Pin (in den
   Einstellungen konfigurierbar).
-- Von der unteren rechten Ecke aus ziehen, um die Größe zu ändern.
+- An einem beliebigen Rand oder einer Ecke ziehen, um die Größe zu
+  ändern.
 
 ## Einstellungsfenster
 
@@ -97,8 +100,9 @@ das Fenster mit vier Bereichen:
 - **Erscheinungsbild**: Standardfarbe für neue Sticker (zufällig,
   System-Akzentfarbe oder fest), Schriftart-Präferenzliste und
   Schriftgröße
-- **Verhalten**: Standard-Sichtbarkeit der Markdown-Leiste,
-  Löschbestätigung, Aktion bei Linksklick auf das Tray-Symbol
+- **Verhalten**: Standard-Sichtbarkeit der Markdown-Leiste, ob Sticker in
+  der Fensterleiste erscheinen, Löschbestätigung und Aktion bei Linksklick
+  auf das Tray-Symbol (Panel, neuer Sticker oder ein-/ausblenden)
 - **System**: Autostart ein/aus, Datenpfad (mit einer "Ordner
   öffnen"-Schaltfläche), Backup exportieren/importieren
 - **Sprachen**: Sprachauswahl für die Oberfläche
@@ -109,7 +113,7 @@ Info.
 
 ## Sticker-Panel
 
-Linksklick auf das Tray-Symbol (oder "Panel de Stickers" im Menü)
+Linksklick auf das Tray-Symbol (oder "Sticker-Panel" im Menü)
 öffnet die vollständige Liste: Suche nach Text, Sortierung nach
 zuletzt geändert/alphabetisch/Farbe, Klick zum Öffnen einer Notiz, ein
 Kontextmenü (öffnen, umbenennen, duplizieren) sowie Mehrfachauswahl,

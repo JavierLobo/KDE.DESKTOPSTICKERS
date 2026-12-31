@@ -56,8 +56,9 @@ Prüfliste in `QA_CHECKLIST.md`.
   KWin gemeldet, nicht von Qt) nach jedem Ziehen gespeichert und beim
   Neustart wiederhergestellt wird, über eine KWin-Fensterregel pro
   Sticker (`desktopstickers-sticker-<id>`)
-- Größe von der unteren rechten Ecke aus ändern, wobei die Größe auf
-  dieselbe Weise wie die Position gespeichert und wiederhergestellt wird
+- Größe an jedem Rand und jeder Ecke ändern (die gegenüberliegende Seite
+  bleibt stehen); die Größe wird gespeichert und beim Neustart
+  wiederhergestellt
 - Sticker stapeln sich wie jedes andere Fenster: Sie landen hinter der
   Anwendung mit dem Fokus, unter Wayland wie unter X11 (sie bleiben
   nicht "immer im Vordergrund")
@@ -72,22 +73,28 @@ Prüfliste in `QA_CHECKLIST.md`.
   Tabellen, Code, Zitate, Listen, Fett/Kursiv, Links, Checkboxen), mit
   automatischem Wechsel: Klicken zum Bearbeiten, Fokusverlust für die
   Rückkehr zur gerenderten Vorschau
-- **Markdown-Formatierungsleiste** während der Bearbeitung: Fett,
-  Kursiv, Unterstrichen (`<u>…</u>`, Strg+U), Durchgestrichen, Überschriften H1-H3, Aufzählungsliste,
-  nummerierte Liste, Aufgabenliste, Link, Bild, Inline-Code, Zitat,
-  Codeblock, horizontale Linie und Tabelle (mit Zeilen-/Spaltenauswahl)
-  — jede Schaltfläche wirkt auf die aktuelle Auswahl und hat ihr eigenes
-  Tastaturkürzel. Wird der Sticker schmaler, klappen niedriger
-  priorisierte Schaltflächen von rechts nach links nach und nach hinter
-  eine "Weitere Optionen"-Schaltfläche; die gesamte Leiste lässt sich
-  über den Sticker-Kopfbereich ausblenden oder standardmäßig über die
+- **Markdown-Formatierungsleiste** während der Bearbeitung, in sechs
+  durch `|` getrennten Gruppen: Stile (Fett, Kursiv, Unterstrichen
+  `<u>…</u>`, Durchgestrichen), Bearbeiten (Rückgängig, Wiederholen,
+  Formatierung entfernen), Überschriften H1-H3, Listen (Aufzählung,
+  nummeriert, Aufgaben, Einzug verkleinern und vergrößern), Text (Link,
+  Inline-Code, Zitat) und Einfügen (Bild, Tabelle mit
+  Zeilen-/Spaltenauswahl, Hinweiskasten, Fußnote, Datum und Uhrzeit,
+  Codeblock, horizontale Linie). Erneutes Drücken eines Stils entfernt
+  ihn, und bei mehreren Zeilen wird er zeilenweise angewendet. Wird der
+  Sticker schmaler, klappen niedriger priorisierte Schaltflächen von
+  rechts nach links nach und nach hinter eine "Weitere
+  Optionen"-Schaltfläche; die gesamte Leiste lässt sich über den
+  Sticker-Kopfbereich ausblenden oder standardmäßig über die
   Einstellungen
 - In der Vorschau sind Links anklickbar (öffnen über den URL-Handler
   des Systems), und eingezäunte Codeblöcke werden in einem Kasten mit
-  abgesetztem Hintergrund dargestellt
+  abgesetztem Hintergrund dargestellt, mit erhaltener Einrückung und in
+  der Festbreitenschrift des Systems
 - Markierbarer Vorschautext: Ziehen markiert ihn (auch in Codeblöcken)
-  und Strg+C kopiert ihn; ein einfacher Klick öffnet weiterhin die
-  Bearbeitung
+  und Strg+C kopiert ihn; ein einfacher Klick, auch auf eine leere Stelle,
+  öffnet die Bearbeitung. Bei einem neu angelegten Sticker ist der
+  Anfangstext bereits markiert
 - Lesbare verschachtelte Listen: Unterpunkte erscheinen mit Strich (`-`)
   und 4 Leerzeichen Einzug, verschachtelte nummerierte Listen setzen die
   Nummerierung des Elternelements fort (`1.` → `1.1` → `1.2.1`)
@@ -133,10 +140,11 @@ Prüfliste in `QA_CHECKLIST.md`.
   Abmelden zählt nicht als Schließen
 - **Einstellungsfenster** (Rechtsklick auf das Tray-Symbol → Optionen
   → Einstellungen): Erscheinungsbild (Farbe/Schriftarten), Verhalten
-  (Standard-Sichtbarkeit der Markdown-Leiste, Löschbestätigung, Aktion
-  bei Linksklick auf das Tray-Symbol), System (Autostart, Datenpfad mit
-  einer "Ordner öffnen"-Schaltfläche, Backup exportieren/importieren)
-  sowie Sprachen
+  (Standard-Sichtbarkeit der Markdown-Leiste, Fensterleiste – ein Eintrag
+  pro Sticker oder keiner –, Löschbestätigung, Aktion bei Linksklick auf
+  das Tray-Symbol: Panel, neuer Sticker oder ein-/ausblenden), System
+  (Autostart, Datenpfad mit einer "Ordner öffnen"-Schaltfläche, Backup
+  exportieren/importieren) sowie Sprachen
 - **Mehrsprachige Oberfläche**: Sprachauswahl in den Einstellungen,
   wobei der Name jeder Sprache in sich selbst geschrieben ist (z. B.
   "Español", nicht "Spanisch") neben ihrer Flagge. Wird mit Spanisch,
