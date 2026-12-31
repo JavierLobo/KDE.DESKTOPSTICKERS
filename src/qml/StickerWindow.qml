@@ -6,6 +6,7 @@ import StickersApp
 import "StickerManager.js" as Manager
 import "SettingsManager.js" as Settings
 import Stickers.KWin as KWin
+import Stickers.System as System
 
 Window {
     id: mainWindow
@@ -502,8 +503,7 @@ Window {
             return out
         })
         var newBlock = newLines.join("\n")
-        editArea.remove(lineStart, lineEnd)
-        editArea.insert(lineStart, newBlock)
+        System.SystemIntegration.replaceText(editArea.textDocument, lineStart, lineEnd, newBlock)
         if (start === end) {
             editArea.cursorPosition = Math.max(lineStart, start + firstDelta)
         } else {

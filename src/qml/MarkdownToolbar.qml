@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import StickersApp
+import Stickers.System as System
 import "../code/markdownEdit.js" as MarkdownEdit
 
 // Markdown formatting toolbar for StickerWindow's edit TextArea (see
@@ -87,10 +88,13 @@ Item {
 
     // -- Edits computed by markdownEdit.js ----------------------------------
 
+    function replaceRange(start, end, text) {
+        System.SystemIntegration.replaceText(target.textDocument, start, end, text)
+    }
+
     function applyEdit(edit) {
         if (edit.replacement !== target.text.substring(edit.start, edit.end)) {
-            target.remove(edit.start, edit.end)
-            target.insert(edit.start, edit.replacement)
+            replaceRange(edit.start, edit.end, edit.replacement)
         }
         target.select(edit.selStart, edit.selEnd)
         target.forceActiveFocus()
@@ -116,8 +120,7 @@ Item {
         if (!target) return
         var date = new Date().toLocaleString(Qt.locale(I18n.languageCode), Locale.ShortFormat)
         var start = target.selectionStart
-        target.remove(start, target.selectionEnd)
-        target.insert(start, date)
+        replaceRange(start, target.selectionEnd, date)
         target.cursorPosition = start + date.length
         target.forceActiveFocus()
     }
@@ -165,8 +168,7 @@ Item {
             return l.indexOf(prefix) === 0 ? l : prefix + l
         })
         var newBlock = newLines.join("\n")
-        target.remove(range.lineStart, range.lineEnd)
-        target.insert(range.lineStart, newBlock)
+        replaceRange(range.lineStart, range.lineEnd, newBlock)
         target.select(range.lineStart, range.lineStart + newBlock.length)
         target.forceActiveFocus()
     }
@@ -187,8 +189,7 @@ Item {
             newLines = lines.map(function(l) { return (n++) + ". " + l.replace(re, "") })
         }
         var newBlock = newLines.join("\n")
-        target.remove(range.lineStart, range.lineEnd)
-        target.insert(range.lineStart, newBlock)
+        replaceRange(range.lineStart, range.lineEnd, newBlock)
         target.select(range.lineStart, range.lineStart + newBlock.length)
         target.forceActiveFocus()
     }
@@ -209,8 +210,7 @@ Item {
             return allMatch ? stripped : (prefix + stripped)
         })
         var newBlock = newLines.join("\n")
-        target.remove(range.lineStart, range.lineEnd)
-        target.insert(range.lineStart, newBlock)
+        replaceRange(range.lineStart, range.lineEnd, newBlock)
         target.select(range.lineStart, range.lineStart + newBlock.length)
         target.forceActiveFocus()
     }
@@ -225,15 +225,13 @@ Item {
         var selected = full.substring(start, end)
         if (selected.length >= 6 && selected.indexOf("```") === 0 && selected.lastIndexOf("```") === selected.length - 3) {
             var inner = selected.replace(/^```\n?/, "").replace(/\n?```$/, "")
-            target.remove(start, end)
-            target.insert(start, inner)
+            replaceRange(start, end, inner)
             target.select(start, start + inner.length)
         } else if (start === end) {
             target.insert(start, "```\n\n```")
             target.cursorPosition = start + 4
         } else {
-            target.remove(start, end)
-            target.insert(start, "```\n" + selected + "\n```")
+            replaceRange(start, end, "```\n" + selected + "\n```")
             target.select(start, start + selected.length + 8)
         }
         target.forceActiveFocus()
@@ -260,8 +258,7 @@ Item {
             target.select(start + 1, start + 6)
         } else {
             var selected = full.substring(start, end)
-            target.remove(start, end)
-            target.insert(start, "[" + selected + "](url)")
+            replaceRange(start, end, "[" + selected + "](url)")
             var urlStart = start + selected.length + 3
             target.select(urlStart, urlStart + 3)
         }
@@ -278,8 +275,7 @@ Item {
             target.select(start + 2, start + 5)
         } else {
             var selected = full.substring(start, end)
-            target.remove(start, end)
-            target.insert(start, "![" + selected + "](url)")
+            replaceRange(start, end, "![" + selected + "](url)")
             var urlStart = start + selected.length + 4
             target.select(urlStart, urlStart + 3)
         }

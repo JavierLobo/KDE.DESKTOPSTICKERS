@@ -88,3 +88,61 @@ run("footnote takes the next free number", () => {
     assert.strictEqual(apply(input, Edit.toggleInline(input, a, b, style)).text, text);
   });
 });
+
+// -- Multi-line selections: one pair of markers per line, after its prefix.
+const whole = (s, style) => apply(s, Edit.toggleInline(s, 0, s.length, style)).text;
+[
+  ["- uno\n- dos", "bold", "- **uno**\n- **dos**"],
+  ["- [ ] a\n- [ ] b", "strike", "- [ ] ~~a~~\n- [ ] ~~b~~"],
+  ["uno\n\ndos", "bold", "**uno**\n\n**dos**"],
+  ["# T\ntexto", "italic", "# *T*\n*texto*"],
+  ["| a | b |\n| --- | --- |\n| c |  |", "bold", "| **a** | **b** |\n| --- | --- |\n| **c** |  |"],
+  ["  - a", "bold", "  - **a**"],
+  ["1) x", "bold", "1) **x**"],
+  ["> - x", "bold", "> - **x**"],
+  ["a\n```\nb\n```", "bold", "**a**\n```\nb\n```"],
+  ["- **uno**\n- **dos**", "bold", "- uno\n- dos"],
+  ["**uno**\ndos", "bold", "**uno**\n**dos**"],
+].forEach(([input, style, text]) => {
+  run(`multi-line ${style} ${JSON.stringify(input)}`, () => assert.strictEqual(whole(input, style), text));
+});
+
+// -- Mixed styles: whatever is produced, the app's own parser must show no
+// stray markers, and both styles must survive.
+const Parser = loadPragmaLibrary(path.join(__dirname, "..", "src", "code", "markdownParser.js"));
+function inspect(md) {
+  const seen = { text: "", types: new Set() };
+  (function walk(r) {
+    if (Array.isArray(r)) return r.forEach(walk);
+    if (!r || typeof r !== "object") return;
+    if (r.type) seen.types.add(r.type);
+    if (r.type === "text") seen.text += r.text;
+    Object.values(r).forEach(walk);
+  })(Parser.parseInline(md, { refs: {} }));
+  return seen;
+}
+[
+  ["hola **mundo**", 0, 14, "italic", "hola mundo"],
+  ["**hola** mundo", 0, 14, "italic", "hola mundo"],
+  ["hola *mundo*", 0, 12, "bold", "hola mundo"],
+  ["*a* b *c*", 0, 9, "bold", "a b c"],
+  ["**ab** cd", 3, 8, "italic", "ab cd"],
+  ["**hola mundo**", 7, 12, "italic", "hola mundo"],
+].forEach(([input, a, b, style, plain]) => {
+  run(`mixed ${style} ${JSON.stringify(input)} [${a},${b}]`, () => {
+    const out = apply(input, Edit.toggleInline(input, a, b, style)).text;
+    const seen = inspect(out);
+    assert.strictEqual(seen.text, plain, out);
+    assert.ok(seen.types.has("strong") && seen.types.has("em"), out + " -> " + [...seen.types]);
+  });
+});
+
+run("pressing italic again on a mixed result undoes it", () => {
+  const first = apply("hola **mundo**", Edit.toggleInline("hola **mundo**", 0, 14, "italic"));
+  const a = first.cursor, b = a + first.sel.length;
+  assert.strictEqual(apply(first.text, Edit.toggleInline(first.text, a, b, "italic")).text, "hola **mundo**");
+});
+
+run("underscores inside a word are not emphasis", () => {
+  assert.strictEqual(whole("snake_case_name", "italic"), "*snake_case_name*");
+});
