@@ -79,6 +79,19 @@ Window {
     // reference, set from Main.qml at creation time, is required instead.
     property var appRoot: null
 
+    // Set once a resize grip is used. Saving on size changes (not only on
+    // KWin's end-of-resize notice) keeps the size on other window managers;
+    // the flag keeps sizes the compositor imposes on its own out of it.
+    property bool userResized: false
+    onWidthChanged: if (userResized) sizeTimer.restart()
+    onHeightChanged: if (userResized) sizeTimer.restart()
+
+    Timer {
+        id: sizeTimer
+        interval: 300
+        onTriggered: Manager.updateSize(mainWindow.stickerId, mainWindow.width, mainWindow.height)
+    }
+
     width: posWidth
     height: posHeight
     minimumWidth: 210
@@ -186,6 +199,7 @@ Window {
             anchors.fill: parent
             z: 10
             target: mainWindow
+            onResizeStarted: mainWindow.userResized = true
         }
 
         ColumnLayout {

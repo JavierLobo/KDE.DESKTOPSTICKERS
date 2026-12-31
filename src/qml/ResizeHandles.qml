@@ -11,10 +11,14 @@ Item {
     // Smaller at the top, where the header's buttons (the close one above all)
     // sit 5px in from the edge.
     readonly property int topCorner: 5
+    signal resizeStarted()
 
     component Handle: MouseArea {
         property int edges: 0
-        onPressed: root.target.startSystemResize(edges)
+        onPressed: {
+            root.resizeStarted()
+            root.target.startSystemResize(edges)
+        }
     }
 
     Handle { edges: Qt.TopEdge; cursorShape: Qt.SizeVerCursor; height: root.edge
