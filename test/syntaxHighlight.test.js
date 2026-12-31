@@ -58,3 +58,18 @@ run("unrecognized language falls back to a single plain token", () => {
   const tokens = SyntaxHighlight.highlight("some text", "not-a-real-language");
   assert.deepStrictEqual(tokens, [{ text: "some text", cls: "plain" }]);
 });
+
+run("toHtml keeps indentation, tabs and line breaks", () => {
+  const code = "if (v==1) {\n\tv=0;\n    x <y>\n}";
+  const html = SyntaxHighlight.toHtml([{ text: code, cls: "plain" }], { plain: "#222" }, "Hack");
+  assert.ok(html.startsWith("<pre"), html);
+  assert.ok(html.includes("white-space: pre-wrap"));
+  assert.ok(html.includes("font-family: 'Hack'"));
+  assert.ok(!html.includes("<br"));
+  assert.ok(html.includes("{\n    v=0;\n    x &lt;y&gt;\n}"), html);
+});
+
+run("toHtml expands a tab to the next multiple of 4, across tokens", () => {
+  const html = SyntaxHighlight.toHtml([{ text: "ab", cls: "a" }, { text: "\tc", cls: "b" }], { a: "#1", b: "#2" }, "Hack");
+  assert.ok(html.includes('>ab</span><span style="color:#2">  c</span>'), html);
+});

@@ -28,6 +28,11 @@ QString SystemIntegration::resolveFontFamily(const QStringList &preferredFamilie
     return fallback;
 }
 
+QString SystemIntegration::fixedFontFamily() const
+{
+    return QFontDatabase::systemFont(QFontDatabase::FixedFont).family();
+}
+
 QStringList SystemIntegration::installedFontFamilies() const
 {
     return QFontDatabase::families();

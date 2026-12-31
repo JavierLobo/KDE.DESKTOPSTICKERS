@@ -38,6 +38,9 @@ public:
     // filter per keystroke without needing a C++-side query).
     Q_INVOKABLE QStringList installedFontFamilies() const;
 
+    // The family of the system's fixed-width font, for code blocks.
+    Q_INVOKABLE QString fixedFontFamily() const;
+
     // Case-insensitive membership check against the same installed-font
     // list, used to flag a user-entered family that isn't actually on this
     // system.

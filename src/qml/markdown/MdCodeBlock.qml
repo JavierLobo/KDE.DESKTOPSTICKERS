@@ -1,4 +1,5 @@
 import QtQuick
+import Stickers.System as System
 import "../../code/syntaxHighlight.js" as SyntaxHighlight
 
 // Renders "code" nodes (fenced/indented, with syntax highlighting) and
@@ -38,20 +39,8 @@ Rectangle {
         plain: "#222222"
     })
 
-    function escapeHtml(s) {
-        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    }
-
-    function highlightedHtml() {
-        var tokens = SyntaxHighlight.highlight(root.codeContent, root.codeLang)
-        var html = ""
-        for (var i = 0; i < tokens.length; i++) {
-            var t = tokens[i]
-            var color = root.tokenColors[t.cls] || root.tokenColors.plain
-            html += "<span style=\"color:" + color + "\">" + escapeHtml(t.text) + "</span>"
-        }
-        return html.replace(/\n/g, "<br>")
-    }
+    // The system's fixed-width font (what Konsole uses by default).
+    readonly property string monoFamily: System.SystemIntegration.fixedFontFamily()
 
     width: parent ? parent.width : 0
     height: (degradeLabel ? label.implicitHeight + 4 : 0) + codeText.implicitHeight + 16
@@ -83,12 +72,10 @@ Rectangle {
             selectByMouse: true
             textFormat: TextEdit.RichText
             wrapMode: TextEdit.Wrap
-            // Single family, not a chain -- QML's `font` grouped property has
-            // no `families` member; see the same note in MdRichText.qml.
-            // fontconfig resolves "Monospace" to the system default mono font.
-            font.family: "Monospace"
+            font.family: root.monoFamily
             font.pixelSize: 13 // ~0.9x MdRichText's 14px prose size, per the spec's code-sizing rule
-            text: root.node ? root.highlightedHtml() : ""
+            text: root.node ? SyntaxHighlight.toHtml(SyntaxHighlight.highlight(root.codeContent, root.codeLang),
+                                                     root.tokenColors, root.monoFamily) : ""
 
             HoverHandler { cursorShape: Qt.IBeamCursor }
         }

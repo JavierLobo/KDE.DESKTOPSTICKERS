@@ -213,3 +213,27 @@ function highlight(code, lang) {
   }
   return tokenizer(code);
 }
+
+// Rich text for a highlighted block. A <pre> keeps spaces and line breaks,
+// which plain rich text collapses; tabs are expanded here because Qt's tab
+// stops are far wider than four columns. `colors.plain` is the fallback.
+function toHtml(tokens, colors, fontFamily) {
+  var column = 0;
+  var body = tokens.map(function (t) {
+    var text = "";
+    for (var i = 0; i < t.text.length; i++) {
+      var c = t.text[i];
+      if (c === "\t") {
+        var pad = 4 - (column % 4);
+        text += "    ".substring(0, pad);
+        column += pad;
+      } else {
+        text += c;
+        column = c === "\n" ? 0 : column + 1;
+      }
+    }
+    text = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return '<span style="color:' + (colors[t.cls] || colors.plain) + '">' + text + "</span>";
+  }).join("");
+  return "<pre style=\"white-space: pre-wrap; margin: 0; font-family: '" + fontFamily + "'\">" + body + "</pre>";
+}
