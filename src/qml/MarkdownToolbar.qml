@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import StickersApp
+import "../code/markdownEdit.js" as MarkdownEdit
 
 // Markdown formatting toolbar for StickerWindow's edit TextArea (see
 // Version-1.1.0.md's "Barra de herramientas Markdown" section). Every
@@ -20,20 +21,16 @@ Item {
     id: root
 
     property TextArea target: null
-    // The overflow Menu (compact mode's "▾") is a Popup and legitimately
-    // takes focus away from `target` while it's open -- exposed so the
-    // caller (StickerWindow.qml) can tell "focus left because this menu is
-    // still open, waiting for a pick" apart from "focus left for real".
-    //
-    // Aliased to `visible`, not Popup's own `opened` property: `opened`
-    // only flips true once the popup's *opening transition finishes*, not
-    // when popup() is called -- editArea's focus is already lost by then
-    // (synchronously, as part of that same popup() call), so checking
-    // `opened` left a real window where focus had left but this still read
-    // false, and the caller's guard did nothing (confirmed: this is
-    // exactly why clicking "▾" itself closed editing). `visible` flips
-    // true synchronously at the same moment popup() is called.
-    readonly property alias overflowMenuOpen: overflowMenu.visible
+    // The overflow Menu (compact mode's "▾"), the callout Menu and the table
+    // Popup legitimately take focus away from `target` while open -- exposed so
+    // StickerWindow.qml can tell "focus left because one of these is waiting
+    // for a pick" apart from "focus left for real". `visible`, not `opened`:
+    // `opened` only flips once the opening transition finishes, by which time
+    // target's focus is already gone.
+    readonly property bool popupOpen: overflowMenu.visible || calloutMenu.visible || tablePopup.visible
+
+    // Indenting lives in StickerWindow.qml, shared with Tab / Shift+Tab.
+    signal indentRequested(bool outdent)
 
     implicitHeight: 34
 
@@ -88,37 +85,60 @@ Item {
         return target !== null
     }
 
-    // -- Inline marker toggle (bold/italic/strikethrough/inline code) -------
+    // -- Edits computed by markdownEdit.js ----------------------------------
 
-    // closeMarker defaults to marker; differs only for tag pairs like
-    // underline's "<u>"/"</u>" (Markdown has no underline syntax of its own,
-    // and <u> is one of the inline tags markdownParser.js passes through).
-    function toggleInline(marker, closeMarker) {
-        if (!target) return
-        var open = marker
-        var close = closeMarker !== undefined ? closeMarker : marker
-        var start = target.selectionStart
-        var end = target.selectionEnd
-        var full = target.text
-        if (start === end) {
-            target.insert(start, open + close)
-            target.cursorPosition = start + open.length
-            target.forceActiveFocus()
-            return
+    function applyEdit(edit) {
+        if (edit.replacement !== target.text.substring(edit.start, edit.end)) {
+            target.remove(edit.start, edit.end)
+            target.insert(edit.start, edit.replacement)
         }
-        var selected = full.substring(start, end)
-        var beforeCtx = full.substring(Math.max(0, start - open.length), start)
-        var afterCtx = full.substring(end, Math.min(full.length, end + close.length))
-        if (beforeCtx === open && afterCtx === close) {
-            target.remove(end, end + close.length)
-            target.remove(start - open.length, start)
-            target.select(start - open.length, end - open.length)
-        } else {
-            target.remove(start, end)
-            target.insert(start, open + selected + close)
-            target.select(start, end + open.length + close.length)
-        }
+        target.select(edit.selStart, edit.selEnd)
         target.forceActiveFocus()
+    }
+
+    function toggleInline(style) {
+        if (target) applyEdit(MarkdownEdit.toggleInline(target.text, target.selectionStart, target.selectionEnd, style))
+    }
+
+    function clearFormat() {
+        if (target) applyEdit(MarkdownEdit.clearFormat(target.text, target.selectionStart, target.selectionEnd))
+    }
+
+    function insertCallout(type) {
+        if (target) applyEdit(MarkdownEdit.insertCallout(target.text, target.selectionStart, target.selectionEnd, type))
+    }
+
+    function insertFootnote() {
+        if (target) applyEdit(MarkdownEdit.insertFootnote(target.text, target.selectionEnd))
+    }
+
+    function insertDate() {
+        if (!target) return
+        var date = new Date().toLocaleString(Qt.locale(I18n.languageCode), Locale.ShortFormat)
+        var start = target.selectionStart
+        target.remove(start, target.selectionEnd)
+        target.insert(start, date)
+        target.cursorPosition = start + date.length
+        target.forceActiveFocus()
+    }
+
+    function undoEdit() {
+        if (!target) return
+        target.undo()
+        target.forceActiveFocus()
+    }
+
+    function redoEdit() {
+        if (!target) return
+        target.redo()
+        target.forceActiveFocus()
+    }
+
+    function actionEnabled(id) {
+        if (!target) return false
+        if (id === "undo") return target.canUndo
+        if (id === "redo") return target.canRedo
+        return true
     }
 
     // -- Per-line prefix toggle (quote, bullet list, task list) -------------
@@ -294,11 +314,11 @@ Item {
     // non-conflicting picks. All scoped to this window only, and only live
     // while the toolbar itself is actually showing.
 
-    Shortcut { sequence: "Ctrl+B"; enabled: root.visible; onActivated: root.toggleInline("**") }
-    Shortcut { sequence: "Ctrl+I"; enabled: root.visible; onActivated: root.toggleInline("*") }
-    Shortcut { sequence: "Ctrl+U"; enabled: root.visible; onActivated: root.toggleInline("<u>", "</u>") }
-    Shortcut { sequence: "Ctrl+Shift+X"; enabled: root.visible; onActivated: root.toggleInline("~~") }
-    Shortcut { sequence: "Ctrl+Shift+C"; enabled: root.visible; onActivated: root.toggleInline("`") }
+    Shortcut { sequence: "Ctrl+B"; enabled: root.visible; onActivated: root.toggleInline("bold") }
+    Shortcut { sequence: "Ctrl+I"; enabled: root.visible; onActivated: root.toggleInline("italic") }
+    Shortcut { sequence: "Ctrl+U"; enabled: root.visible; onActivated: root.toggleInline("underline") }
+    Shortcut { sequence: "Ctrl+Shift+X"; enabled: root.visible; onActivated: root.toggleInline("strike") }
+    Shortcut { sequence: "Ctrl+Shift+C"; enabled: root.visible; onActivated: root.toggleInline("code") }
     Shortcut { sequence: "Ctrl+K"; enabled: root.visible; onActivated: root.insertLink() }
     Shortcut { sequence: "Ctrl+Alt+1"; enabled: root.visible; onActivated: root.toggleHeading(1) }
     Shortcut { sequence: "Ctrl+Alt+2"; enabled: root.visible; onActivated: root.toggleHeading(2) }
@@ -322,26 +342,35 @@ Item {
     // Código en línea, Cita) come first and survive longest; everything
     // else follows in decreasing importance.
     readonly property var actions: [
-        { id: "bold", label: "B", bold: true, tip: I18n.t("MarkdownToolbar.bold") + " (Ctrl+B)", run: function() { toggleInline("**") } },
-        { id: "italic", label: "I", italic: true, tip: I18n.t("MarkdownToolbar.italic") + " (Ctrl+I)", run: function() { toggleInline("*") } },
-        { id: "underline", label: "U", underline: true, tip: I18n.t("MarkdownToolbar.underline") + " (Ctrl+U)", run: function() { toggleInline("<u>", "</u>") } },
+        { id: "bold", label: "B", bold: true, tip: I18n.t("MarkdownToolbar.bold") + " (Ctrl+B)", run: function() { toggleInline("bold") } },
+        { id: "italic", label: "I", italic: true, tip: I18n.t("MarkdownToolbar.italic") + " (Ctrl+I)", run: function() { toggleInline("italic") } },
+        { id: "underline", label: "U", underline: true, tip: I18n.t("MarkdownToolbar.underline") + " (Ctrl+U)", run: function() { toggleInline("underline") } },
+        { id: "strike", label: "S", strike: true, tip: I18n.t("MarkdownToolbar.strike") + " (Ctrl+Shift+X)", run: function() { toggleInline("strike") } },
         { id: "sep1", separator: true },
         { id: "link", label: "🔗", tip: I18n.t("MarkdownToolbar.link") + " (Ctrl+K)", run: function() { insertLink() } },
-        { id: "code", label: "</>", tip: I18n.t("MarkdownToolbar.code") + " (Ctrl+Shift+C)", run: function() { toggleInline("`") } },
+        { id: "code", label: "</>", tip: I18n.t("MarkdownToolbar.code") + " (Ctrl+Shift+C)", run: function() { toggleInline("code") } },
         { id: "quote", label: "❝", tip: I18n.t("MarkdownToolbar.quote") + " (Ctrl+Shift+.)", run: function() { toggleLinePrefix("> ") } },
         { id: "sep2", separator: true },
-        { id: "strike", label: "S", strike: true, tip: I18n.t("MarkdownToolbar.strike") + " (Ctrl+Shift+X)", run: function() { toggleInline("~~") } },
+        { id: "undo", label: "↶", tip: I18n.t("MarkdownToolbar.undo") + " (Ctrl+Z)", run: function() { undoEdit() } },
+        { id: "redo", label: "↷", tip: I18n.t("MarkdownToolbar.redo") + " (Ctrl+Shift+Z)", run: function() { redoEdit() } },
+        { id: "clear", label: "Tx", tip: I18n.t("MarkdownToolbar.clearFormat"), run: function() { clearFormat() } },
+        { id: "sep3", separator: true },
         { id: "h1", label: "H1", tip: I18n.t("MarkdownToolbar.h1") + " (Ctrl+Alt+1)", run: function() { toggleHeading(1) } },
         { id: "h2", label: "H2", tip: I18n.t("MarkdownToolbar.h2") + " (Ctrl+Alt+2)", run: function() { toggleHeading(2) } },
         { id: "h3", label: "H3", tip: I18n.t("MarkdownToolbar.h3") + " (Ctrl+Alt+3)", run: function() { toggleHeading(3) } },
-        { id: "sep3", separator: true },
+        { id: "sep4", separator: true },
         { id: "bullets", label: "•", tip: I18n.t("MarkdownToolbar.bullets") + " (Ctrl+Shift+8)", run: function() { toggleLinePrefix("- ") } },
         { id: "numbered", label: "1.", tip: I18n.t("MarkdownToolbar.numbered") + " (Ctrl+Shift+7)", run: function() { toggleNumberedList() } },
         { id: "tasks", label: "☑", tip: I18n.t("MarkdownToolbar.tasks") + " (Ctrl+Shift+9)", run: function() { toggleLinePrefix("- [ ] ") } },
-        { id: "sep4", separator: true },
+        { id: "outdent", label: "⇤", tip: I18n.t("MarkdownToolbar.outdent") + " (Shift+Tab)", run: function() { indentRequested(true) } },
+        { id: "indent", label: "⇥", tip: I18n.t("MarkdownToolbar.indent") + " (Tab)", run: function() { indentRequested(false) } },
+        { id: "sep5", separator: true },
         { id: "image", label: "🖼", tip: I18n.t("MarkdownToolbar.image"), run: function() { insertImage() } },
         { id: "table", label: "⊞", tip: I18n.t("MarkdownToolbar.table"), run: function() { tablePopup.open() } },
-        { id: "sep5", separator: true },
+        { id: "callout", label: "❗", tip: I18n.t("MarkdownToolbar.callout"), run: function() { calloutMenu.popup() } },
+        { id: "footnote", label: "¹", tip: I18n.t("MarkdownToolbar.footnote"), run: function() { insertFootnote() } },
+        { id: "date", label: "📅", tip: I18n.t("MarkdownToolbar.date"), run: function() { insertDate() } },
+        { id: "sep6", separator: true },
         { id: "codeblock", label: "{ }", tip: I18n.t("MarkdownToolbar.codeblock") + " (Ctrl+Shift+K)", run: function() { toggleCodeBlock() } },
         { id: "hr", label: "―", tip: I18n.t("MarkdownToolbar.hr") + " (Ctrl+Shift+H)", run: function() { insertHorizontalRule() } }
     ]
@@ -412,7 +441,7 @@ Item {
             font.italic: buttonData ? !!buttonData.italic : false
             font.underline: buttonData ? !!buttonData.underline : false
             font.strikeout: buttonData ? !!buttonData.strike : false
-            enabled: root.target !== null
+            enabled: buttonData ? root.actionEnabled(buttonData.id) : false
             // See the "▾" button's own comment above -- same reason.
             focusPolicy: Qt.NoFocus
             onClicked: if (buttonData) buttonData.run()
@@ -429,14 +458,29 @@ Item {
             model: root.actions.slice(root.visibleCount).filter(function(a) { return !a.separator })
             delegate: MenuItem {
                 required property var modelData
+                enabled: root.actionEnabled(modelData.id)
                 text: modelData.label + "  " + modelData.tip.replace(/\s*\([^)]*\)/, "")
                 onTriggered: modelData.run()
             }
         }
     }
 
+    Menu {
+        id: calloutMenu
+        onClosed: if (root.target) root.target.forceActiveFocus()
+        Repeater {
+            model: ["NOTE", "TIP", "IMPORTANT", "WARNING", "CAUTION"]
+            delegate: MenuItem {
+                required property string modelData
+                text: modelData
+                onTriggered: root.insertCallout(modelData)
+            }
+        }
+    }
+
     Popup {
         id: tablePopup
+        onClosed: if (root.target) root.target.forceActiveFocus()
         x: (root.width - width) / 2
         y: root.height
         modal: true

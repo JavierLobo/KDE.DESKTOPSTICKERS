@@ -409,16 +409,16 @@ Window {
                         visible: mainWindow.toolbarVisible
                         target: editArea
 
-                        // The moment the overflow Menu itself closes --
-                        // whether because the user picked an item (which
-                        // already restored focus via target.
-                        // forceActiveFocus()) or dismissed it without
-                        // picking anything (focus stays wherever it landed)
-                        // -- is exactly when editArea.onActiveFocusChanged's
-                        // own deferred check (skipped while this menu was
-                        // open) needs to run instead.
-                        onOverflowMenuOpenChanged: {
-                            if (!overflowMenuOpen) {
+                        onIndentRequested: (outdent) => {
+                            mainWindow.indentSelection(outdent)
+                            editArea.forceActiveFocus()
+                        }
+
+                        // Once a toolbar menu/popup closes -- after a pick
+                        // (which already restored focus) or dismissed -- run
+                        // the focus check editArea skipped while it was open.
+                        onPopupOpenChanged: {
+                            if (!popupOpen) {
                                 Qt.callLater(mainWindow.commitEditIfFocusLost)
                             }
                         }
@@ -479,7 +479,7 @@ Window {
                                 // item. Skip entirely while it's open; the
                                 // Connections block below re-checks once it
                                 // actually closes.
-                                if (markdownToolbar.overflowMenuOpen) return
+                                if (markdownToolbar.popupOpen) return
                                 Qt.callLater(mainWindow.commitEditIfFocusLost)
                             }
                         }
