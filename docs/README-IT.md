@@ -54,8 +54,8 @@ problemi) e `QA_CHECKLIST.md` per la checklist di verifica manuale.
   KWin, non da Qt) salvata dopo ogni trascinamento e ripristinata al
   riavvio, tramite una regola finestra di KWin per sticker
   (`desktopstickers-sticker-<id>`)
-- Ridimensiona dall'angolo in basso a destra, con la dimensione salvata
-  e ripristinata come la posizione
+- Ridimensiona da qualsiasi bordo o angolo (il lato opposto resta fermo),
+  con la dimensione salvata e ripristinata al riavvio
 - Gli sticker si impilano come qualsiasi altra finestra: finiscono
   sotto l'applicazione che ha il focus, sia su Wayland sia su X11 (non
   restano "sempre in primo piano")
@@ -70,22 +70,26 @@ problemi) e `QA_CHECKLIST.md` per la checklist di verifica manuale.
   alternanza automatica: click per modificare, perdita del focus per
   tornare all'anteprima renderizzata
 - **Barra degli strumenti di formattazione Markdown** durante la
-  modifica: grassetto, corsivo, sottolineato (`<u>…</u>`, Ctrl+U),
-  barrato, titoli H1-H3, elenco puntato,
-  elenco numerato, elenco di attività, link, immagine, codice inline,
-  citazione, blocco di codice, riga orizzontale e tabella (con
-  selettore di righe/colonne) — ogni pulsante alterna la selezione e ha
-  la propria scorciatoia da tastiera. Quando lo sticker si restringe, i
-  pulsanti a priorità più bassa si comprimono progressivamente da
-  destra a sinistra dietro un pulsante "altre opzioni"; l'intera barra
-  può essere nascosta dall'intestazione dello sticker o, in modo
-  predefinito, dalle Impostazioni
+  modifica, in sei gruppi separati da `|`: stili (grassetto, corsivo,
+  sottolineato `<u>…</u>`, barrato), modifica (annulla, ripeti, cancella
+  formattazione), titoli H1-H3, elenchi (puntato, numerato, di attività,
+  riduci e aumenta rientro), testo (link, codice inline, citazione) e
+  inserimento (immagine, tabella con selettore di righe/colonne, riquadro
+  di avviso, nota a piè di pagina, data e ora, blocco di codice, riga
+  orizzontale). Premendo di nuovo uno stile lo si rimuove e, su più
+  righe, viene applicato riga per riga. Quando lo sticker si restringe, i
+  pulsanti a priorità più bassa si comprimono progressivamente da destra
+  a sinistra dietro un pulsante "altre opzioni"; l'intera barra può
+  essere nascosta dall'intestazione dello sticker o, in modo predefinito,
+  dalle Impostazioni
 - Nell'anteprima i link sono cliccabili (si aprono con il gestore URL
   di sistema) e i blocchi di codice vengono mostrati in un riquadro con
-  sfondo differenziato
+  sfondo differenziato, mantenendo il rientro, con il carattere a
+  spaziatura fissa del sistema
 - Testo selezionabile nell'anteprima: trascinando lo si seleziona
-  (anche nei blocchi di codice) e Ctrl+C lo copia; un semplice click
-  continua ad aprire la modifica
+  (anche nei blocchi di codice) e Ctrl+C lo copia; un semplice click,
+  anche su una zona senza testo, apre la modifica. In uno sticker appena
+  creato il testo iniziale è già selezionato
 - Elenchi annidati leggibili: i sotto-punti si mostrano con un trattino
   (`-`) e un rientro di 4 spazi, e gli elenchi numerati annidati
   proseguono la numerazione del genitore (`1.` → `1.1` → `1.2.1`)
@@ -129,10 +133,11 @@ problemi) e `QA_CHECKLIST.md` per la checklist di verifica manuale.
   Uscire dal vassoio o chiudere la sessione non conta come chiuderli
 - **Pannello delle Impostazioni** (click destro sull'icona nel vassoio
   → Opzioni → Impostazioni): aspetto (colore/caratteri), comportamento
-  (visibilità predefinita della barra Markdown, conferma di
-  eliminazione, azione del click sinistro sul vassoio), sistema (avvio
-  automatico, percorso dei dati con pulsante "apri cartella", backup
-  di esportazione/importazione) e lingue
+  (visibilità predefinita della barra Markdown, barra delle applicazioni
+  — una voce per sticker o nessuna —, conferma di eliminazione, azione del
+  click sinistro sul vassoio: Pannello, nuovo sticker o mostra/nascondi),
+  sistema (avvio automatico, percorso dei dati con pulsante "apri
+  cartella", backup di esportazione/importazione) e lingue
 - **Interfaccia multilingua**: selettore della lingua nelle
   Impostazioni, con il nome di ogni lingua scritto nella lingua stessa
   (ad es. "Español", non "Spagnolo") accanto alla propria bandiera.

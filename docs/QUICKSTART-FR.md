@@ -64,9 +64,9 @@ temporaire : si vous redémarrez l'application, ils réapparaissent.
 ## Modifier
 
 Cliquez à l'intérieur d'un sticker pour l'éditer en Markdown — la barre
-de formatage (gras, titres, listes, tableaux, liens...) apparaît
-au-dessus de la zone de texte. Cliquez à l'extérieur pour revenir à
-l'aperçu rendu.
+de formatage (gras, annuler, titres, listes, liens, tableaux, encadrés,
+notes de bas de page...) apparaît au-dessus de la zone de texte. Cliquez
+à l'extérieur pour revenir à l'aperçu rendu.
 
 - **Sélectionner et copier dans l'aperçu :** faites glisser sur le texte
   pour le sélectionner, puis Ctrl+C. Un simple clic (sans glisser) ouvre
@@ -74,6 +74,8 @@ l'aperçu rendu.
 - **Menu contextuel :** en édition, le clic droit ouvre Annuler,
   Rétablir, Couper, Copier, Coller et Tout sélectionner, sans quitter
   l'édition.
+- **Retirer un style :** appuyez de nouveau sur son bouton, ou utilisez
+  **Tx** pour effacer toute la mise en forme de la sélection.
 - **Sous-listes :** Tab augmente de 4 espaces le retrait de la ligne (ou
   des lignes sélectionnées) et Maj+Tab l'annule. Dans l'aperçu, les
   sous-puces s'affichent avec un tiret (`-`) et les listes numérotées
@@ -87,7 +89,7 @@ l'aperçu rendu.
   tous les bureaux virtuels (📌) ou seulement le sien (📍). Les nouveaux
   stickers démarrent sans épingle par défaut (configurable dans les
   Paramètres).
-- Faites glisser depuis le coin inférieur droit pour redimensionner.
+- Faites glisser n'importe quel bord ou coin pour redimensionner.
 
 ## Panneau des Paramètres
 
@@ -97,8 +99,10 @@ Paramètres** ouvre le panneau, avec quatre sections :
 - **Apparence** : couleur par défaut des nouveaux stickers (aléatoire,
   accentuation du système, ou fixe), liste de préférence des polices, et
   taille de police
-- **Comportement** : visibilité par défaut de la barre Markdown,
-  confirmation de suppression, action du clic gauche sur l'icône
+- **Comportement** : visibilité par défaut de la barre Markdown, présence
+  des stickers dans la barre des tâches, confirmation de suppression et
+  action du clic gauche sur l'icône (Panneau, nouveau sticker ou
+  afficher/masquer)
 - **Système** : démarrage automatique on/off, chemin des données (avec
   un bouton « ouvrir le dossier »), export/import de sauvegarde
 - **Langues** : sélecteur de langue de l'interface
