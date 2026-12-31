@@ -69,6 +69,7 @@ qt_add_qml_module(desktop-stickers
     QML_FILES
         src/qml/Main.qml
         src/qml/StickerWindow.qml
+        src/qml/ResizeHandles.qml
         src/qml/MarkdownView.qml
         src/qml/ColorPalette.qml
         src/qml/StickerPanel.qml

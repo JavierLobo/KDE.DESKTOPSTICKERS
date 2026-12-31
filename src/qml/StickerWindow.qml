@@ -27,7 +27,12 @@ Window {
     // property does not affect the ScrollView's rendering, so the flag has
     // to live one level up and drive both ScrollViews' visible bindings.
     property bool editing: false
-    onEditingChanged: if (editing) editArea.forceActiveFocus()
+    onEditingChanged: {
+        if (!editing) return
+        editArea.forceActiveFocus()
+        // An untouched new sticker: typing replaces the placeholder.
+        if (stickerText === Manager.DEFAULT_STICKER_TEXT) editArea.selectAll()
+    }
     // Shared by editArea's onActiveFocusChanged and the overflow-menu
     // watcher below -- only actually commits if editArea still doesn't
     // have focus at the moment this runs (both callers defer/wait exactly
@@ -75,6 +80,8 @@ Window {
 
     width: posWidth
     height: posHeight
+    minimumWidth: 210
+    minimumHeight: 120
     x: posX
     y: posY
     visible: true
@@ -136,6 +143,8 @@ Window {
         interval: 300
         onTriggered: {
             if (positionDirty) {
+                // KWin reports the end of a resize the same way as a move.
+                Manager.updateSize(stickerId, mainWindow.width, mainWindow.height)
                 var realPos = KWin.KWinBridge.queryRealGeometry(mainWindow.title)
                 // KWinBridge::queryRealGeometry() (src/kwinbridge.cpp) uses
                 // QPointF(-1, -1) as its one and only *failure* sentinel --
@@ -172,43 +181,10 @@ Window {
         color: stickerColor
         radius: 8
 
-        MouseArea {
-            id: resizeArea
-            width: 14
-            height: 14
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
+        ResizeHandles {
+            anchors.fill: parent
             z: 10
-            cursorShape: Qt.SizeFDiagCursor
-
-            // NOT a delta-from-press-position calculation (that was tried
-            // first and empirically measured, via real synthetic drags
-            // cross-checked against KWin's on-screen window geometry, to
-            // grow the window at only ~50% of the actual cursor travel
-            // distance). Root cause: this MouseArea is anchored to
-            // parent.right/parent.bottom, so its own local origin moves
-            // every time mainWindow.width/height changes -- QML re-evaluates
-            // anchors synchronously, before the next input event is
-            // processed. That makes mouse.x/mouse.y (local coordinates)
-            // measured against a reference frame that has already shifted
-            // by the resize applied on the previous event, so comparing
-            // against the position captured at press time double-counts the
-            // shift and the recursion converges to roughly half the true
-            // delta. Using the CURRENT width/height instead of a press-time
-            // snapshot cancels that shift algebraically: mouse.x is always
-            // relative to the handle's current (already-shifted) origin, so
-            // "current width + (mouse.x - handle width)" reconstructs the
-            // absolute cursor position without compounding prior frames.
-            onPositionChanged: (mouse) => {
-                if (!pressed) return
-                var newWidth = mainWindow.width + (mouse.x - resizeArea.width)
-                var newHeight = mainWindow.height + (mouse.y - resizeArea.height)
-                mainWindow.width = Math.max(210, newWidth)
-                mainWindow.height = Math.max(120, newHeight)
-            }
-            onReleased: {
-                Manager.updateSize(stickerId, mainWindow.width, mainWindow.height)
-            }
+            target: mainWindow
         }
 
         ColumnLayout {
@@ -380,6 +356,21 @@ Window {
                     anchors.bottomMargin: 3
                     visible: !mainWindow.editing
                     clip: true
+
+                    // Clicking below the rendered text edits too (an empty or
+                    // short note has little or no text to click on). Only
+                    // below: clicks on the content belong to its own handlers
+                    // (links). It has to live on the ScrollView's Flickable: a
+                    // handler on an ancestor of the ScrollView never gets the
+                    // press.
+                    TapHandler {
+                        parent: previewScroll.contentItem
+                        onTapped: (eventPoint) => {
+                            if (eventPoint.position.y + previewScroll.contentItem.contentY > preview.height) {
+                                mainWindow.editing = true
+                            }
+                        }
+                    }
 
                     MarkdownView {
                         id: preview

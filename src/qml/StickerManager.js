@@ -6,6 +6,9 @@
 
 var stickers = []
 
+// A sticker still holding this text is selected whole when first edited.
+var DEFAULT_STICKER_TEXT = "Nuevo sticker..."
+
 // Same 6 tones as ColorPalette.qml's swatchColors. Duplicated deliberately:
 // this file is a .pragma library (plain JS, no QML component access), so
 // it cannot import a QML Item's property list, and 6 static hex strings
@@ -246,7 +249,7 @@ function createSticker(originX, originY, accentColor) {
     var sticker = {
         id: id,
         name: "",
-        text: "Nuevo sticker...",
+        text: DEFAULT_STICKER_TEXT,
         color: resolveDefaultColor(accentColor),
         x: originX + 30,
         y: originY + 30,
