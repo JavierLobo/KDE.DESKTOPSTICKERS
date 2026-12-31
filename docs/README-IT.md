@@ -135,7 +135,7 @@ problemi) e `QA_CHECKLIST.md` per la checklist di verifica manuale.
   → Opzioni → Impostazioni): aspetto (colore/caratteri), comportamento
   (visibilità predefinita della barra Markdown, barra delle applicazioni
   — una voce per sticker o nessuna —, conferma di eliminazione, azione del
-  click sinistro sul vassoio: Pannello, nuovo sticker o mostra/nascondi),
+  click sinistro sul vassoio: pannello degli sticker, nuovo sticker o mostra/nascondi sticker),
   sistema (avvio automatico, percorso dei dati con pulsante "apri
   cartella", backup di esportazione/importazione) e lingue
 - **Interfaccia multilingua**: selettore della lingua nelle

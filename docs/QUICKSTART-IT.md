@@ -49,7 +49,7 @@ riaprili dal menu del vassoio o dal Pannello degli Sticker.
 
 ## Crea il tuo primo sticker
 
-- Click sull'icona nel vassoio → "Nuevo sticker", oppure
+- Click sull'icona nel vassoio → "Nuovo sticker", oppure
 - Click sul pulsante "+" di qualsiasi sticker esistente
 
 ## Nascondere e mostrare
@@ -62,7 +62,7 @@ ricompaiono.
 ## Modifica
 
 Click all'interno di uno sticker per modificarlo in Markdown — la
-barra degli strumenti di formattazione (grassetto, annulla, titoli,
+barra degli strumenti di formattazione (grassetto, corsivo, sottolineato, annulla, titoli,
 elenchi, link, tabelle, riquadri di avviso, note a piè di pagina...)
 appare sopra l'area di testo. Click all'esterno per tornare
 all'anteprima renderizzata.
@@ -111,7 +111,7 @@ Informazioni.
 
 ## Pannello degli Sticker
 
-Click sinistro sull'icona nel vassoio (o "Panel de Stickers" nel menu)
+Click sinistro sull'icona nel vassoio (o "Pannello degli sticker" nel menu)
 apre l'elenco completo: ricerca per testo, ordinamento per
 recenti/alfabetico/colore, click per aprire una nota, un menu
 contestuale (apri, rinomina, duplica) e selezione multipla per

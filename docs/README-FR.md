@@ -81,8 +81,9 @@ pour le guide complet (premier lancement, données de test, dépannage) et
   prioritaires se replient progressivement de droite à gauche derrière un
   bouton « plus d'options » ; la barre entière peut être masquée depuis
   l'en-tête du sticker ou par défaut depuis les Paramètres
-- Dans l'aperçu, les liens sont cliquables (ouverts via le gestionnaire
-  d'URL du système) et les blocs de code s'affichent dans un encadré au
+- Dans l'aperçu, les liens sont cliquables (ouverts avec
+  l'application par défaut du système) et les blocs de code s'affichent
+  dans un encadré au
   fond distinct, en conservant leur indentation, avec la police à chasse
   fixe du système
 - Texte sélectionnable dans l'aperçu : un glisser le sélectionne (y
@@ -100,8 +101,9 @@ pour le guide complet (premier lancement, données de test, dépannage) et
 - Contenu défilant : une longue note ne déborde jamais du sticker, et la
   zone d'édition défile automatiquement pour garder le curseur visible
   pendant la saisie
-- Couleur de fond : aléatoire, accentuation du système (suit le thème
-  Plasma en direct) ou une couleur fixe choisie — configurable dans les
+- Couleur de fond : aléatoire, couleur d'accentuation du système (suit le
+  thème Plasma en direct) ou une couleur fixe choisie
+  par l'utilisateur — configurable dans les
   Paramètres (Apparence)
 - Police et taille de caractères configurables depuis les Paramètres :
   une liste de préférence ordonnée (ex. « Times New Roman » →
@@ -138,8 +140,8 @@ pour le guide complet (premier lancement, données de test, dépannage) et
   notification → Options → Paramètres) : apparence (couleur/polices),
   comportement (visibilité par défaut de la barre Markdown, barre des
   tâches — une entrée par sticker ou aucune —, confirmation de
-  suppression, action du clic gauche sur l'icône : Panneau, nouveau
-  sticker ou afficher/masquer), système (démarrage automatique, chemin des
+  suppression, action du clic gauche sur l'icône : panneau des
+  stickers, nouveau sticker ou afficher/masquer les stickers), système (démarrage automatique, chemin des
   données avec un bouton « ouvrir le dossier », export/import de
   sauvegarde), et langues
 - **Interface multilingue** : sélecteur de langue dans les Paramètres,

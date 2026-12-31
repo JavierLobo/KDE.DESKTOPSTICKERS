@@ -51,7 +51,7 @@ geschlossen — öffne sie wieder über das Tray-Menü oder das Sticker-Panel.
 
 ## Deinen ersten Sticker erstellen
 
-- Klick auf das Tray-Symbol → "Nuevo sticker", oder
+- Klick auf das Tray-Symbol → "Neuer Sticker", oder
 - Klick auf die "+"-Schaltfläche eines vorhandenen Stickers
 
 ## Aus- und einblenden
@@ -64,7 +64,7 @@ Nach einem Neustart der App erscheinen sie wieder.
 ## Bearbeiten
 
 Klicke in einen Sticker, um ihn in Markdown zu bearbeiten — die
-Formatierungsleiste (fett, rückgängig, Überschriften, Listen, Links,
+Formatierungsleiste (fett, kursiv, unterstrichen, rückgängig, Überschriften, Listen, Links,
 Tabellen, Hinweiskästen, Fußnoten ...) erscheint über dem Textbereich.
 Klicke außerhalb, um zur gerenderten Vorschau zurückzukehren.
 
@@ -113,7 +113,7 @@ Info.
 
 ## Sticker-Panel
 
-Linksklick auf das Tray-Symbol (oder "Panel de Stickers" im Menü)
+Linksklick auf das Tray-Symbol (oder "Sticker-Panel" im Menü)
 öffnet die vollständige Liste: Suche nach Text, Sortierung nach
 zuletzt geändert/alphabetisch/Farbe, Klick zum Öffnen einer Notiz, ein
 Kontextmenü (öffnen, umbenennen, duplizieren) sowie Mehrfachauswahl,

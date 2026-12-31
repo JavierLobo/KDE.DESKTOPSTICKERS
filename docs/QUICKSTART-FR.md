@@ -51,7 +51,7 @@ Panneau des stickers.
 
 ## Créer votre premier sticker
 
-- Cliquez sur l'icône de la zone de notification → « Nuevo sticker », ou
+- Cliquez sur l'icône de la zone de notification → « Nouveau sticker », ou
 - Cliquez sur le bouton « + » d'un sticker existant
 
 ## Masquer et afficher
@@ -64,7 +64,7 @@ temporaire : si vous redémarrez l'application, ils réapparaissent.
 ## Modifier
 
 Cliquez à l'intérieur d'un sticker pour l'éditer en Markdown — la barre
-de formatage (gras, annuler, titres, listes, liens, tableaux, encadrés,
+de formatage (gras, italique, souligné, annuler, titres, listes, liens, tableaux, encadrés,
 notes de bas de page...) apparaît au-dessus de la zone de texte. Cliquez
 à l'extérieur pour revenir à l'aperçu rendu.
 

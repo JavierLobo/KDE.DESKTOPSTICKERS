@@ -49,7 +49,7 @@ reopen them from the tray menu or the Stickers Panel.
 
 ## Create your first sticker
 
-- Click the tray icon → "Nuevo sticker", or
+- Click the tray icon → "New sticker", or
 - Click the "+" button on any existing sticker
 
 ## Hide and show
@@ -61,7 +61,7 @@ place. It's temporary: if you restart the app, they appear again.
 ## Editing
 
 Click inside a sticker to edit it in Markdown — the formatting toolbar
-(bold, undo, headings, lists, links, tables, callouts, footnotes...)
+(bold, italic, underline, undo, headings, lists, links, tables, callouts, footnotes...)
 appears above the text area.
 Click outside to return to the rendered preview.
 
@@ -103,7 +103,7 @@ Donate (support the developer), View license, and About.
 
 ## Stickers Panel
 
-Tray icon left-click (or "Panel de Stickers" in the menu) opens the full
+Tray icon left-click (or "Stickers Panel" in the menu) opens the full
 list: search by text, sort by recent/alphabetical/color, click to open a
 note, a context menu (open, rename, duplicate), and multi-select to
 delete several at once.
