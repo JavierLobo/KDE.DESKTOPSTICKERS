@@ -89,6 +89,7 @@
     "Settings.behavior.pinNewStickersSubtitle": "Если отключено, каждая заметка остаётся на том рабочем столе, где была создана.",
     "Settings.behavior.trayClickLabel": "Левый клик по значку в системном трее",
     "Settings.behavior.trayClickOpenPanel": "Открывать панель заметок",
+    "Settings.behavior.trayClickToggleHidden": "Показать/скрыть стикеры",
 
     "Settings.system.title": "Система",
     "Settings.system.autostart": "Запускать вместе с сеансом",

@@ -89,6 +89,7 @@
     "Settings.behavior.pinNewStickersSubtitle": "無効にすると、各スティッカーは作成されたデスクトップにのみ表示されます。",
     "Settings.behavior.trayClickLabel": "システムトレイアイコンの左クリック",
     "Settings.behavior.trayClickOpenPanel": "スティッカーパネルを開く",
+    "Settings.behavior.trayClickToggleHidden": "スティッカーを表示/非表示",
 
     "Settings.system.title": "システム",
     "Settings.system.autostart": "セッション開始時に自動起動",

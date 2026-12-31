@@ -89,6 +89,7 @@
     "Settings.behavior.pinNewStickersSubtitle": "If disabled, each sticker lives on the desktop it was created on.",
     "Settings.behavior.trayClickLabel": "Left click on the tray icon",
     "Settings.behavior.trayClickOpenPanel": "Open Stickers Panel",
+    "Settings.behavior.trayClickToggleHidden": "Show/Hide stickers",
 
     "Settings.system.title": "System",
     "Settings.system.autostart": "Start with the session",

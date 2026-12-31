@@ -89,6 +89,7 @@
     "Settings.behavior.pinNewStickersSubtitle": "关闭后,每个便签只保留在创建它的那个桌面上。",
     "Settings.behavior.trayClickLabel": "单击系统托盘图标",
     "Settings.behavior.trayClickOpenPanel": "打开便签面板",
+    "Settings.behavior.trayClickToggleHidden": "显示/隐藏便签",
 
     "Settings.system.title": "系统",
     "Settings.system.autostart": "随会话启动",

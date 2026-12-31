@@ -89,6 +89,7 @@
     "Settings.behavior.pinNewStickersSubtitle": "Se disattivato, ogni sticker resta sul desktop in cui è stato creato.",
     "Settings.behavior.trayClickLabel": "Clic sinistro sull'icona nel vassoio di sistema",
     "Settings.behavior.trayClickOpenPanel": "Apri il pannello degli sticker",
+    "Settings.behavior.trayClickToggleHidden": "Mostra/Nascondi sticker",
 
     "Settings.system.title": "Sistema",
     "Settings.system.autostart": "Avvia con la sessione",

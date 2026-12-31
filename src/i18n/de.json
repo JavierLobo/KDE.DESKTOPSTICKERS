@@ -89,6 +89,7 @@
     "Settings.behavior.pinNewStickersSubtitle": "Ist dies deaktiviert, bleibt jeder Sticker auf der Arbeitsfläche, auf der er erstellt wurde.",
     "Settings.behavior.trayClickLabel": "Linksklick auf das Symbolleisten-Symbol",
     "Settings.behavior.trayClickOpenPanel": "Sticker-Panel öffnen",
+    "Settings.behavior.trayClickToggleHidden": "Sticker ein-/ausblenden",
 
     "Settings.system.title": "System",
     "Settings.system.autostart": "Mit der Sitzung starten",

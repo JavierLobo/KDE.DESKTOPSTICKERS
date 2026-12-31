@@ -89,6 +89,7 @@
     "Settings.behavior.pinNewStickersSubtitle": "Si désactivé, chaque sticker reste sur le bureau où il a été créé.",
     "Settings.behavior.trayClickLabel": "Clic gauche sur l'icône de la zone de notification",
     "Settings.behavior.trayClickOpenPanel": "Ouvrir le panneau des stickers",
+    "Settings.behavior.trayClickToggleHidden": "Afficher/Masquer les stickers",
 
     "Settings.system.title": "Système",
     "Settings.system.autostart": "Démarrer avec la session",

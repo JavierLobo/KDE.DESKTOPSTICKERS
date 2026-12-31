@@ -178,6 +178,9 @@ Item {
             stickersHidden = false
             return
         }
+        // Nothing open: stay "not hidden", or the menu would offer "Mostrar"
+        // with nothing to show.
+        if (openCount === 0) return
         var ids = []
         for (var id in openWindows) {
             if (openWindows[id].visible) {
@@ -467,6 +470,8 @@ Item {
             if (reason !== Platform.SystemTrayIcon.Trigger) return
             if (Settings.get().behavior.trayLeftClickAction === "newSticker") {
                 root.createNewSticker(100, 100)
+            } else if (Settings.get().behavior.trayLeftClickAction === "toggleHidden") {
+                root.toggleStickersHidden()
             } else {
                 root.openStickerPanel()
             }

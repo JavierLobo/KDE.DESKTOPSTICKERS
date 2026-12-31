@@ -36,7 +36,7 @@ function defaultSettings() {
         behavior: {
             markdownToolbarVisibleByDefault: true,
             askBeforeDeleting: true,
-            trayLeftClickAction: "openPanel" // "openPanel" | "newSticker"
+            trayLeftClickAction: "openPanel" // "openPanel" | "newSticker" | "toggleHidden"
         },
         desktops: {
             pinNewStickersByDefault: false
