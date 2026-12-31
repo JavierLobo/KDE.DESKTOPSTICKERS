@@ -1,6 +1,6 @@
 pkgbase = desktop-stickers
 	pkgdesc = Floating sticky notes for the KDE Plasma desktop
-	pkgver = 1.0.0
+	pkgver = 1.2.1
 	pkgrel = 1
 	url = https://github.com/JavierLobo/KDE.DESKTOPSTICKERS
 	install = desktop-stickers.install
@@ -11,7 +11,7 @@ pkgbase = desktop-stickers
 	depends = qt6-declarative
 	depends = kconfig
 	depends = qt6-tools
-	source = desktop-stickers-1.0.0.tar.gz::https://github.com/JavierLobo/KDE.DESKTOPSTICKERS/archive/refs/tags/v1.0.0.tar.gz
-	sha256sums = 954f0f66f59f59436eefdffcb9c837e578928e3b54c5306ce6388b16660f36bc
+	source = desktop-stickers-1.2.1.tar.gz::https://github.com/JavierLobo/KDE.DESKTOPSTICKERS/archive/refs/tags/v1.2.1.tar.gz
+	sha256sums = 91c0503405d0463252d8b049a48fac7c41adf5681ef331856e7643d8de93e4b7
 
 pkgname = desktop-stickers
