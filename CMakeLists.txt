@@ -139,6 +139,7 @@ qt_target_qml_sources(desktop-stickers
         src/code/settingsStorage.js
         src/code/markdownParser.js
         src/code/syntaxHighlight.js
+        src/code/markdownEdit.js
     NO_CACHEGEN
 )
 
